@@ -195,11 +195,11 @@
                 <div class="stat-label">总评价数</div>
             </div>
             <div class="stat-item">
-                <div class="stat-value" th:text="${#numbers.formatDecimal(comments.stream().mapToInt(c -> c.rating).average().orElse(0.0), 1, 1)}">0.0</div>
-                <div class="stat-label">平均评分</div>
+                <div class="stat-value" th:text="${shop.rating}">5.0</div>
+                <div class="stat-label">店铺评分</div>
             </div>
             <div class="stat-item">
-                <div class="stat-value" th:text="${comments.stream().filter(c -> c.reply == null).count()}">0</div>
+                <div class="stat-value" th:text="${comments.?[reply == null].size()}">0</div>
                 <div class="stat-label">待回复</div>
             </div>
         </div>

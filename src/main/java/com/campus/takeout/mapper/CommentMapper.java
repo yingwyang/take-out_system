@@ -52,4 +52,7 @@ public interface CommentMapper {
     
     @Update("UPDATE comment SET reply = #{reply}, reply_time = NOW() WHERE id = #{id}")
     int updateReply(@Param("id") Long id, @Param("reply") String reply);
+    
+    @Delete("DELETE FROM comment WHERE user_id = #{userId}")
+    int deleteByUserId(Long userId);
 }

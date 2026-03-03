@@ -185,9 +185,43 @@ public class AdminController {
             return "不能删除当前登录账号";
         }
         
-        if (userMapper.deleteById(id) > 0) {
-            return "success";
+        // 检查用户是否存在
+        User targetUser = userMapper.selectById(id);
+        if (targetUser == null) {
+            return "用户不存在";
         }
-        return "error";
+        
+        // 检查是否有未完成的订单
+        List<Order> userOrders = orderMapper.selectByUserId(id);
+        boolean hasActiveOrders = userOrders.stream()
+            .anyMatch(o -> o.getStatus() != null && o.getStatus() >= 1 && o.getStatus() <= 4);
+        if (hasActiveOrders) {
+            return "该用户有未完成的订单，无法删除";
+        }
+        
+        try {
+            // 先删除关联数据（使用软删除或标记删除）
+            // 删除用户的留言
+            messageMapper.deleteByUserId(id);
+            
+            // 删除用户的评价
+            commentMapper.deleteByUserId(id);
+            
+            // 如果是商家，删除店铺相关信息
+            if ("shop".equals(targetUser.getRole())) {
+                Shop shop = shopMapper.selectByUserId(id);
+                if (shop != null) {
+                    // 删除店铺的菜品
+                    // 这里可以添加菜品删除逻辑
+                }
+            }
+            
+            if (userMapper.deleteById(id) > 0) {
+                return "success";
+            }
+            return "删除失败";
+        } catch (Exception e) {
+            return "删除失败：" + e.getMessage();
+        }
     }
 }

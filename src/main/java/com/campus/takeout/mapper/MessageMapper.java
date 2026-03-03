@@ -64,4 +64,7 @@ public interface MessageMapper {
     
     @Delete("DELETE FROM message WHERE id = #{id}")
     int deleteById(Long id);
+    
+    @Delete("DELETE FROM message WHERE user_id = #{userId}")
+    int deleteByUserId(Long userId);
 }
