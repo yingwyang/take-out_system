@@ -73,7 +73,7 @@
             font-weight: 600;
         }
         .container {
-            max-width: 1200px;
+            max-width: 1400px;
             margin: 40px auto;
             padding: 0 20px;
         }
@@ -102,6 +102,48 @@
             padding-bottom: 15px;
             border-bottom: 2px solid #4a90e2;
         }
+        .order-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        .order-table th,
+        .order-table td {
+            padding: 15px 12px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .order-table th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #555;
+            font-size: 14px;
+        }
+        .order-table tr:hover {
+            background: #f8f9fa;
+        }
+        .order-no {
+            font-family: monospace;
+            font-weight: 600;
+            color: #4a90e2;
+        }
+        .status-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        .status-0 { background: #fff3cd; color: #856404; }
+        .status-1 { background: #d1ecf1; color: #0c5460; }
+        .status-2 { background: #d4edda; color: #155724; }
+        .status-3 { background: #cce5ff; color: #004085; }
+        .status-4 { background: #e2e3e5; color: #383d41; }
+        .status-5 { background: #f8d7da; color: #721c24; }
+        .amount {
+            font-weight: 600;
+            color: #e74c3c;
+        }
         .empty-state {
             text-align: center;
             padding: 60px 20px;
@@ -112,21 +154,26 @@
             margin-bottom: 20px;
         }
         .btn {
-            padding: 12px 24px;
+            padding: 8px 16px;
             border: 2px solid #4a90e2;
             background: #fff;
             color: #4a90e2;
             cursor: pointer;
-            font-size: 14px;
+            font-size: 13px;
             text-decoration: none;
             display: inline-block;
             transition: all 0.3s;
             font-weight: 500;
+            border-radius: 4px;
         }
         .btn:hover {
             background: #4a90e2;
             color: #fff;
             box-shadow: 0 4px 12px rgba(74, 144, 226, 0.3);
+        }
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 12px;
         }
     </style>
 </head>
@@ -155,11 +202,55 @@
         <div class="section">
             <h3>订单列表</h3>
             
-            <div class="empty-state">
+            <div th:if="${orders == null || orders.isEmpty()}" class="empty-state">
                 <div class="empty-state-icon">📋</div>
-                <h3>订单管理功能开发中</h3>
-                <p>该功能将在后续版本中完善</p>
+                <h3>暂无订单</h3>
+                <p>系统中还没有订单数据</p>
             </div>
+            
+            <table th:if="${orders != null && !orders.isEmpty()}" class="order-table">
+                <thead>
+                    <tr>
+                        <th>订单编号</th>
+                        <th>收货人</th>
+                        <th>联系电话</th>
+                        <th>配送地址</th>
+                        <th>订单金额</th>
+                        <th>订单状态</th>
+                        <th>下单时间</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="order : ${orders}">
+                        <td>
+                            <span class="order-no" th:text="${order.orderNo}">ORDER123456</span>
+                        </td>
+                        <td th:text="${order.contactName}">张三</td>
+                        <td th:text="${order.contactPhone}">13800138000</td>
+                        <td th:text="${order.address}">地址</td>
+                        <td>
+                            <span class="amount" th:text="'¥' + ${#numbers.formatDecimal(order.totalAmount, 1, 2)}">¥0.00</span>
+                        </td>
+                        <td>
+                            <span th:switch="${order.status}">
+                                <span th:case="0" class="status-badge status-0">待支付</span>
+                                <span th:case="1" class="status-badge status-1">待接单</span>
+                                <span th:case="2" class="status-badge status-2">待配送</span>
+                                <span th:case="3" class="status-badge status-3">配送中</span>
+                                <span th:case="4" class="status-badge status-4">已送达</span>
+                                <span th:case="5" class="status-badge status-4">已完成</span>
+                                <span th:case="6" class="status-badge status-5">已取消</span>
+                                <span th:case="*" class="status-badge">未知</span>
+                            </span>
+                        </td>
+                        <td th:text="${order.createTime}">2024-01-01 12:00</td>
+                        <td>
+                            <a th:href="@{/admin/order/{id}(id=${order.id})}" class="btn btn-sm">查看详情</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
         </div>
     </div>
 </body>

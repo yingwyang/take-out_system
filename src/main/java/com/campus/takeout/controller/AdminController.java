@@ -122,10 +122,36 @@ public class AdminController {
             return "redirect:/login";
         }
         
-        // 这里应该查询所有订单
+        // 查询所有订单
+        List<Order> orders = orderMapper.selectAllOrders();
+        model.addAttribute("orders", orders);
         model.addAttribute("user", user);
         
         return "admin/orders";
+    }
+    
+    @Autowired
+    private OrderItemMapper orderItemMapper;
+    
+    @GetMapping("/order/{id}")
+    public String orderDetail(@PathVariable Long id, HttpSession session, Model model) {
+        User user = (User) session.getAttribute("user");
+        if (user == null || !"admin".equals(user.getRole())) {
+            return "redirect:/login";
+        }
+        
+        Order order = orderMapper.selectById(id);
+        if (order == null) {
+            return "redirect:/admin/orders";
+        }
+        
+        List<OrderItem> orderItems = orderItemMapper.selectByOrderId(id);
+        
+        model.addAttribute("order", order);
+        model.addAttribute("orderItems", orderItems);
+        model.addAttribute("user", user);
+        
+        return "admin/order-detail";
     }
     
     @GetMapping("/messages")

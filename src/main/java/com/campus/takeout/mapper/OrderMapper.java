@@ -162,4 +162,27 @@ public interface OrderMapper {
         @Result(property = "updateTime", column = "update_time")
     })
     List<Order> selectPendingOrders();
+
+    @Select("SELECT * FROM `order` ORDER BY create_time DESC")
+    @Results({
+        @Result(property = "orderNo", column = "order_no"),
+        @Result(property = "userId", column = "user_id"),
+        @Result(property = "shopId", column = "shop_id"),
+        @Result(property = "deliveryId", column = "delivery_id"),
+        @Result(property = "totalAmount", column = "total_amount"),
+        @Result(property = "deliveryFee", column = "delivery_fee"),
+        @Result(property = "contactName", column = "contact_name"),
+        @Result(property = "contactPhone", column = "contact_phone"),
+        @Result(property = "payStatus", column = "pay_status"),
+        @Result(property = "payTime", column = "pay_time"),
+        @Result(property = "acceptTime", column = "accept_time"),
+        @Result(property = "deliveryTime", column = "delivery_time"),
+        @Result(property = "arriveTime", column = "arrive_time"),
+        @Result(property = "completeTime", column = "complete_time"),
+        @Result(property = "cancelTime", column = "cancel_time"),
+        @Result(property = "cancelReason", column = "cancel_reason"),
+        @Result(property = "createTime", column = "create_time"),
+        @Result(property = "updateTime", column = "update_time")
+    })
+    List<Order> selectAllOrders();
 }

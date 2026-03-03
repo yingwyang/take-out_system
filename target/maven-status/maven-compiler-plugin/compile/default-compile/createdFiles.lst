@@ -2,6 +2,7 @@ com\campus\takeout\controller\HomeController.class
 com\campus\takeout\service\impl\UserServiceImpl.class
 com\campus\takeout\mapper\DishMapper.class
 com\campus\takeout\entity\OrderItem.class
+com\campus\takeout\config\WebConfig.class
 com\campus\takeout\entity\Admin.class
 com\campus\takeout\entity\Order.class
 com\campus\takeout\entity\Dish.class
@@ -25,5 +26,6 @@ com\campus\takeout\entity\Message.class
 com\campus\takeout\mapper\OrderMapper.class
 com\campus\takeout\controller\StudentController.class
 com\campus\takeout\mapper\CommentMapper.class
+com\campus\takeout\interceptor\RememberMeInterceptor.class
 com\campus\takeout\mapper\ShopMapper.class
 com\campus\takeout\mapper\StudentMapper.class
