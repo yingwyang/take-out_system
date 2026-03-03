@@ -12,13 +12,19 @@
         }
         body {
             font-family: 'Microsoft YaHei', Arial, sans-serif;
-            background: #f5f5f5;
+            background: #f5f7fa;
+            min-height: 100vh;
+            color: #333;
         }
         .navbar {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 15px 0;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            background: #fff;
+            border-bottom: 3px solid #4a90e2;
+            color: #333;
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
         }
         .nav-container {
             max-width: 1200px;
@@ -27,107 +33,152 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            height: 70px;
         }
         .nav-brand {
             font-size: 24px;
             font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #4a90e2;
+        }
+        .nav-brand::before {
+            content: '🎓';
+            font-size: 28px;
         }
         .nav-menu {
             display: flex;
-            gap: 30px;
+            gap: 10px;
             align-items: center;
         }
         .nav-menu a {
-            color: white;
+            color: #666;
             text-decoration: none;
-            transition: opacity 0.3s;
+            transition: all 0.3s;
+            padding: 10px 20px;
+            border: 2px solid transparent;
+            font-weight: 500;
         }
-        .nav-menu a:hover {
-            opacity: 0.8;
+        .nav-menu a:hover, .nav-menu a.active {
+            color: #4a90e2;
+            border-color: #4a90e2;
+            background: rgba(74, 144, 226, 0.05);
         }
         .user-info {
             display: flex;
             align-items: center;
             gap: 15px;
+            margin-left: 20px;
+            padding-left: 20px;
+            border-left: 2px solid #e0e0e0;
+        }
+        .user-info span {
+            color: #4a90e2;
+            font-weight: 600;
         }
         .container {
             max-width: 1200px;
-            margin: 30px auto;
+            margin: 40px auto;
             padding: 0 20px;
         }
-        .page-header {
-            margin-bottom: 30px;
+        .hero-section {
+            background: #fff;
+            border: 2px solid #4a90e2;
+            padding: 50px;
+            margin-bottom: 40px;
+            text-align: center;
         }
-        .page-header h2 {
-            color: #333;
-            font-size: 28px;
-        }
-        .shop-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 20px;
-        }
-        .shop-card {
-            background: white;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            transition: transform 0.3s;
-            cursor: pointer;
-        }
-        .shop-card:hover {
-            transform: translateY(-5px);
-        }
-        .shop-image {
-            width: 100%;
-            height: 180px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 48px;
-        }
-        .shop-info {
-            padding: 20px;
-        }
-        .shop-name {
-            font-size: 18px;
-            font-weight: bold;
-            color: #333;
-            margin-bottom: 8px;
-        }
-        .shop-meta {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            color: #666;
-            font-size: 14px;
-        }
-        .shop-rating {
-            color: #ff9800;
-        }
-        .shop-category {
-            background: #f0f0f0;
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 12px;
-        }
-        .shop-address {
-            margin-top: 10px;
-            color: #999;
-            font-size: 13px;
-        }
-        .category-filter {
-            background: white;
-            padding: 20px;
-            border-radius: 10px;
-            margin-bottom: 30px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-        .category-filter h3 {
+        .hero-section h1 {
+            font-size: 36px;
             margin-bottom: 15px;
             color: #333;
+            font-weight: 600;
+        }
+        .hero-section p {
+            font-size: 16px;
+            color: #666;
+        }
+        .search-box {
+            background: #fff;
+            border: 2px solid #e0e0e0;
+            padding: 30px;
+            margin-bottom: 40px;
+        }
+        .search-form {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        .search-input {
+            flex: 1;
+            padding: 15px 20px;
+            border: 2px solid #e0e0e0;
+            font-size: 16px;
+            outline: none;
+            transition: all 0.3s;
+            color: #333;
+        }
+        .search-input:focus {
+            border-color: #4a90e2;
+        }
+        .search-input::placeholder {
+            color: #999;
+        }
+        .search-type {
+            padding: 15px 20px;
+            border: 2px solid #e0e0e0;
+            font-size: 16px;
+            outline: none;
+            background: #fff;
+            color: #666;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .search-type:focus {
+            border-color: #4a90e2;
+        }
+        .search-btn {
+            padding: 15px 40px;
+            background: #4a90e2;
+            color: #fff;
+            border: 2px solid #4a90e2;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        .search-btn:hover {
+            background: #357abd;
+            border-color: #357abd;
+            box-shadow: 0 4px 12px rgba(74, 144, 226, 0.3);
+        }
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            color: #333;
+            font-size: 24px;
+            font-weight: 600;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #4a90e2;
+        }
+        .section-title::before {
+            content: '🍽️';
+            font-size: 24px;
+        }
+        .category-filter {
+            background: #fff;
+            border: 2px solid #e0e0e0;
+            padding: 25px;
+            margin-bottom: 40px;
+        }
+        .category-filter h3 {
+            margin-bottom: 20px;
+            color: #333;
+            font-size: 18px;
+            font-weight: 600;
         }
         .category-list {
             display: flex;
@@ -135,30 +186,151 @@
             gap: 10px;
         }
         .category-item {
-            padding: 8px 20px;
-            border-radius: 20px;
-            background: #f0f0f0;
+            padding: 12px 25px;
+            background: #fff;
+            border: 2px solid #e0e0e0;
             color: #666;
             cursor: pointer;
             transition: all 0.3s;
-            border: none;
             font-size: 14px;
+            font-weight: 500;
         }
         .category-item:hover {
-            background: #e0e0e0;
+            border-color: #4a90e2;
+            color: #4a90e2;
+            background: rgba(74, 144, 226, 0.05);
         }
         .category-item.active {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
+            background: #4a90e2;
+            border-color: #4a90e2;
+            color: #fff;
+        }
+        .shop-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        .shop-card {
+            background: #fff;
+            border: 2px solid #e0e0e0;
+            overflow: hidden;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        .shop-card:hover {
+            border-color: #4a90e2;
+            box-shadow: 0 4px 12px rgba(74, 144, 226, 0.15);
+        }
+        .shop-image {
+            width: 100%;
+            height: 200px;
+            background: #f8f9fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4a90e2;
+            font-size: 70px;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        .shop-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #4a90e2;
+            color: #fff;
+            padding: 8px 16px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .shop-info {
+            padding: 25px;
+        }
+        .shop-name {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 12px;
+        }
+        .shop-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .shop-rating {
+            color: #ff9800;
+            font-weight: 600;
+            font-size: 16px;
+        }
+        .shop-category {
+            background: #f5f7fa;
+            color: #4a90e2;
+            padding: 6px 14px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        .shop-address {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+        .shop-stats {
+            display: flex;
+            gap: 25px;
+            font-size: 13px;
+            color: #888;
+        }
+        .shop-stat {
+            display: flex;
+            align-items: center;
+            gap: 6px;
         }
         .empty-state {
             text-align: center;
-            padding: 60px 20px;
-            color: #999;
+            padding: 100px 20px;
+            color: #666;
+            background: #fff;
+            border: 2px solid #e0e0e0;
         }
         .empty-state-icon {
-            font-size: 64px;
-            margin-bottom: 20px;
+            font-size: 80px;
+            margin-bottom: 25px;
+            color: #4a90e2;
+        }
+        .empty-state h3 {
+            color: #333;
+            font-size: 22px;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+        .empty-state p {
+            font-size: 15px;
+            color: #666;
+        }
+        @media (max-width: 768px) {
+            .search-form {
+                flex-direction: column;
+            }
+            .search-input, .search-type, .search-btn {
+                width: 100%;
+            }
+            .hero-section {
+                padding: 30px;
+            }
+            .hero-section h1 {
+                font-size: 24px;
+            }
+            .shop-grid {
+                grid-template-columns: 1fr;
+            }
+            .nav-menu a {
+                padding: 8px 15px;
+                font-size: 14px;
+            }
         }
     </style>
 </head>
@@ -167,7 +339,7 @@
         <div class="nav-container">
             <div class="nav-brand">校园外卖系统</div>
             <div class="nav-menu">
-                <a href="/student">首页</a>
+                <a href="/student" class="active">首页</a>
                 <a href="/student/orders">我的订单</a>
                 <div class="user-info">
                     <span th:text="${user.realName}">用户名</span>
@@ -178,24 +350,25 @@
     </nav>
 
     <div class="container">
-        <div class="search-box" style="background: white; padding: 25px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); margin-bottom: 30px;">
-            <form class="search-form" action="/student/search" method="get" style="display: flex; gap: 15px; align-items: center;">
-                <input type="text" name="keyword" class="search-input" placeholder="搜索商家或美食..." required style="flex: 1; padding: 12px 20px; border: 2px solid #ddd; border-radius: 25px; font-size: 16px; outline: none; transition: border-color 0.3s;">
-                <select name="type" class="search-type" style="padding: 12px 20px; border: 2px solid #ddd; border-radius: 25px; font-size: 16px; outline: none; background: white; cursor: pointer;">
+        <div class="hero-section">
+            <h1>欢迎来到校园外卖系统</h1>
+            <p>发现美食，享受便捷的校园生活</p>
+        </div>
+
+        <div class="search-box">
+            <form class="search-form" action="/student/search" method="get">
+                <input type="text" name="keyword" class="search-input" placeholder="搜索商家或美食..." required>
+                <select name="type" class="search-type">
                     <option value="all">全部</option>
                     <option value="shop">商家</option>
                     <option value="food">美食</option>
                 </select>
-                <button type="submit" class="search-btn" style="padding: 12px 30px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; border-radius: 25px; font-size: 16px; cursor: pointer; transition: transform 0.2s;">🔍 搜索</button>
+                <button type="submit" class="search-btn">搜索</button>
             </form>
         </div>
 
-        <div class="page-header">
-            <h2>推荐商家</h2>
-        </div>
-
         <div class="category-filter">
-            <h3>🏷️ 商家分类</h3>
+            <h3>商家分类</h3>
             <div class="category-list">
                 <button class="category-item active" onclick="filterShops('all')">全部</button>
                 <button class="category-item" onclick="filterShops('中餐')">中餐</button>
@@ -209,9 +382,24 @@
             </div>
         </div>
 
+        <h2 class="section-title">推荐商家</h2>
+
         <div class="shop-grid" id="shopGrid" th:if="${not #lists.isEmpty(shops)}">
             <div class="shop-card" th:each="shop : ${shops}" th:onclick="'window.location.href=\'/student/shop/' + ${shop.id} + '\''">
-                <div class="shop-image">🏪</div>
+                <div class="shop-image">
+                    <span th:switch="${shop.category}">
+                        <span th:case="'中餐'">🥢</span>
+                        <span th:case="'西餐'">🍽️</span>
+                        <span th:case="'快餐'">🍔</span>
+                        <span th:case="'饮品'">🥤</span>
+                        <span th:case="'甜品'">🍰</span>
+                        <span th:case="'小吃'">🍢</span>
+                        <span th:case="'水果'">🍎</span>
+                        <span th:case="'超市'">🏪</span>
+                        <span th:case="*">🏪</span>
+                    </span>
+                    <span class="shop-badge" th:if="${shop.rating >= 4.8}">推荐</span>
+                </div>
                 <div class="shop-info">
                     <div class="shop-name" th:text="${shop.shopName}">商家名称</div>
                     <div class="shop-meta">
@@ -219,28 +407,32 @@
                         <span class="shop-category" th:text="${shop.category}">分类</span>
                     </div>
                     <div class="shop-address" th:text="${shop.shopAddress}">地址</div>
+                    <div class="shop-stats">
+                        <div class="shop-stat">月售 <span th:text="${shop.salesCount != null ? shop.salesCount : 0}">0</span></div>
+                        <div class="shop-stat">30分钟</div>
+                    </div>
                 </div>
             </div>
         </div>
 
         <div class="empty-state" th:if="${#lists.isEmpty(shops)}">
             <div class="empty-state-icon">🏪</div>
-            <p>暂无商家信息</p>
+            <h3>暂无商家信息</h3>
+            <p>商家正在入驻中，敬请期待...</p>
         </div>
     </div>
 
     <script>
         function filterShops(category) {
-            // 更新按钮状态
             const buttons = document.querySelectorAll('.category-item');
             buttons.forEach(btn => {
                 btn.classList.remove('active');
-                if (btn.textContent === (category === 'all' ? '全部' : category)) {
+                const btnText = btn.textContent.trim();
+                if ((category === 'all' && btnText === '全部') || btnText === category) {
                     btn.classList.add('active');
                 }
             });
 
-            // 筛选商家
             const shopCards = document.querySelectorAll('.shop-card');
             shopCards.forEach(card => {
                 const shopCategory = card.querySelector('.shop-category').textContent;

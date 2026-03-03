@@ -12,28 +12,94 @@
         }
         body {
             font-family: 'Microsoft YaHei', Arial, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: #f5f7fa;
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
         }
+        .register-wrapper {
+            display: flex;
+            background: #fff;
+            border: 2px solid #e0e0e0;
+            width: 900px;
+            max-width: 95%;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        .register-image {
+            flex: 1;
+            background: #4a90e2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 50px 40px;
+            color: white;
+        }
+        .brand-icon {
+            font-size: 80px;
+            margin-bottom: 30px;
+        }
+        .register-image h2 {
+            font-size: 28px;
+            margin-bottom: 15px;
+            text-align: center;
+            font-weight: 600;
+        }
+        .register-image p {
+            font-size: 14px;
+            opacity: 0.9;
+            text-align: center;
+            line-height: 1.8;
+        }
+        .features {
+            margin-top: 40px;
+            display: flex;
+            gap: 20px;
+        }
+        .feature-item {
+            text-align: center;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            min-width: 80px;
+        }
+        .feature-item .icon {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        .feature-item .text {
+            font-size: 12px;
+            opacity: 0.9;
+            font-weight: 500;
+        }
         .register-container {
-            background: white;
-            padding: 40px;
-            border-radius: 10px;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
-            width: 100%;
-            max-width: 400px;
+            flex: 1;
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
         }
         .register-header {
             text-align: center;
             margin-bottom: 30px;
         }
+        .register-header .logo {
+            width: 70px;
+            height: 70px;
+            background: #4a90e2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 36px;
+            border: 2px solid #4a90e2;
+        }
         .register-header h1 {
             color: #333;
-            font-size: 28px;
+            font-size: 24px;
             margin-bottom: 10px;
+            font-weight: 600;
         }
         .register-header p {
             color: #666;
@@ -47,101 +113,160 @@
             margin-bottom: 8px;
             color: #333;
             font-weight: 500;
+            font-size: 14px;
         }
         .form-group input,
         .form-group select {
             width: 100%;
-            padding: 12px;
-            border: 2px solid #e1e1e1;
-            border-radius: 6px;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
             font-size: 14px;
-            transition: border-color 0.3s;
+            transition: all 0.3s;
+            background: #fff;
+            color: #333;
         }
         .form-group input:focus,
         .form-group select:focus {
             outline: none;
-            border-color: #667eea;
+            border-color: #4a90e2;
+        }
+        .form-group input::placeholder {
+            color: #999;
         }
         .btn-register {
             width: 100%;
-            padding: 14px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 18px;
+            background: #4a90e2;
             color: white;
-            border: none;
-            border-radius: 6px;
+            border: 2px solid #4a90e2;
             font-size: 16px;
             font-weight: 600;
             cursor: pointer;
-            transition: transform 0.2s;
+            transition: all 0.3s;
+            margin-top: 10px;
         }
         .btn-register:hover {
-            transform: translateY(-2px);
+            background: #357abd;
+            border-color: #357abd;
+            box-shadow: 0 4px 12px rgba(74, 144, 226, 0.3);
         }
         .login-link {
             text-align: center;
-            margin-top: 20px;
+            margin-top: 25px;
+            padding-top: 25px;
+            border-top: 1px solid #e0e0e0;
+        }
+        .login-link p {
+            color: #666;
+            font-size: 14px;
         }
         .login-link a {
-            color: #667eea;
+            color: #4a90e2;
             text-decoration: none;
+            font-weight: 600;
+        }
+        .login-link a:hover {
+            color: #357abd;
         }
         .alert {
-            padding: 12px;
-            border-radius: 6px;
+            padding: 15px 20px;
             margin-bottom: 20px;
+            font-size: 14px;
+            border: 2px solid;
         }
         .alert-error {
-            background: #fee;
-            color: #c33;
-            border: 1px solid #fcc;
+            background: #ffebee;
+            color: #c62828;
+            border-color: #e57373;
+        }
+        @media (max-width: 768px) {
+            .register-wrapper {
+                flex-direction: column;
+            }
+            .register-image {
+                padding: 30px;
+                min-height: 200px;
+            }
+            .register-image h2 {
+                font-size: 20px;
+            }
+            .features {
+                display: none;
+            }
+            .register-container {
+                padding: 40px 30px;
+            }
         }
     </style>
 </head>
 <body>
-    <div class="register-container">
-        <div class="register-header">
-            <h1>注册账号</h1>
-            <p>创建您的校园外卖账号</p>
+    <div class="register-wrapper">
+        <div class="register-image">
+            <div class="brand-icon">🍜</div>
+            <h2>校园外卖系统</h2>
+            <p>美食送到宿舍，快捷又方便<br>让校园生活更美好</p>
+            <div class="features">
+                <div class="feature-item">
+                    <div class="icon">🍔</div>
+                    <div class="text">丰富美食</div>
+                </div>
+                <div class="feature-item">
+                    <div class="icon">⚡</div>
+                    <div class="text">快速配送</div>
+                </div>
+                <div class="feature-item">
+                    <div class="icon">💰</div>
+                    <div class="text">优惠多多</div>
+                </div>
+            </div>
         </div>
         
-        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
-        
-        <form action="/register" method="post">
-            <div class="form-group">
-                <label for="username">用户名</label>
-                <input type="text" id="username" name="username" required placeholder="请输入用户名">
+        <div class="register-container">
+            <div class="register-header">
+                <div class="logo">📝</div>
+                <h1>注册账号</h1>
+                <p>创建您的校园外卖账号</p>
             </div>
             
-            <div class="form-group">
-                <label for="password">密码</label>
-                <input type="password" id="password" name="password" required placeholder="请输入密码">
-            </div>
+            <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
             
-            <div class="form-group">
-                <label for="role">注册角色</label>
-                <select id="role" name="role" required>
-                    <option value="">请选择角色</option>
-                    <option value="student">学生/客户</option>
-                    <option value="shop">商家</option>
-                    <option value="delivery">配送员</option>
-                </select>
-            </div>
+            <form action="/register" method="post">
+                <div class="form-group">
+                    <label for="username">用户名</label>
+                    <input type="text" id="username" name="username" required placeholder="请输入用户名">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">密码</label>
+                    <input type="password" id="password" name="password" required placeholder="请输入密码">
+                </div>
+                
+                <div class="form-group">
+                    <label for="role">注册角色</label>
+                    <select id="role" name="role" required>
+                        <option value="">请选择角色</option>
+                        <option value="student">学生/客户</option>
+                        <option value="shop">商家</option>
+                        <option value="delivery">配送员</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="realName">真实姓名</label>
+                    <input type="text" id="realName" name="realName" required placeholder="请输入真实姓名">
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">手机号</label>
+                    <input type="tel" id="phone" name="phone" required placeholder="请输入手机号">
+                </div>
+                
+                <button type="submit" class="btn-register">注 册</button>
+            </form>
             
-            <div class="form-group">
-                <label for="realName">真实姓名</label>
-                <input type="text" id="realName" name="realName" required placeholder="请输入真实姓名">
+            <div class="login-link">
+                <p>已有账号？<a href="/login">立即登录</a></p>
             </div>
-            
-            <div class="form-group">
-                <label for="phone">手机号</label>
-                <input type="tel" id="phone" name="phone" required placeholder="请输入手机号">
-            </div>
-            
-            <button type="submit" class="btn-register">注册</button>
-        </form>
-        
-        <div class="login-link">
-            <p>已有账号？<a href="/login">立即登录</a></p>
         </div>
     </div>
 </body>

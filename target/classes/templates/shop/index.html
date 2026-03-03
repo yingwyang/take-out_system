@@ -12,13 +12,15 @@
         }
         body {
             font-family: 'Microsoft YaHei', Arial, sans-serif;
-            background: #f5f5f5;
+            background: #f5f7fa;
+            color: #333;
         }
         .navbar {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 15px 0;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            background: #fff;
+            color: #333;
+            padding: 0;
+            border-bottom: 3px solid #4a90e2;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
         }
         .nav-container {
             max-width: 1200px;
@@ -27,23 +29,37 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            height: 70px;
         }
         .nav-brand {
             font-size: 24px;
             font-weight: bold;
+            color: #4a90e2;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .nav-brand::before {
+            content: '🏪';
+            font-size: 28px;
         }
         .nav-menu {
             display: flex;
-            gap: 30px;
+            gap: 10px;
             align-items: center;
         }
         .nav-menu a {
-            color: white;
+            color: #666;
             text-decoration: none;
-            transition: opacity 0.3s;
+            transition: all 0.3s;
+            padding: 10px 20px;
+            border: 2px solid transparent;
+            font-weight: 500;
         }
-        .nav-menu a:hover {
-            opacity: 0.8;
+        .nav-menu a:hover, .nav-menu a.active {
+            color: #4a90e2;
+            border-color: #4a90e2;
+            background: rgba(74, 144, 226, 0.05);
         }
         .user-info {
             display: flex;
@@ -52,102 +68,189 @@
         }
         .container {
             max-width: 1200px;
-            margin: 30px auto;
+            margin: 40px auto;
             padding: 0 20px;
         }
         .page-header {
             margin-bottom: 30px;
+            padding: 25px 30px;
+            background: #fff;
+            border: 2px solid #e0e0e0;
         }
         .page-header h2 {
             color: #333;
             font-size: 28px;
+            font-weight: 600;
         }
         .shop-info {
-            background: white;
-            padding: 25px;
-            border-radius: 10px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            background: #fff;
+            padding: 30px;
+            border: 2px solid #e0e0e0;
             margin-bottom: 30px;
         }
         .shop-info h3 {
             color: #333;
-            margin-bottom: 15px;
+            margin-bottom: 20px;
+            font-size: 22px;
+            font-weight: 600;
+            border-bottom: 2px solid #4a90e2;
+            padding-bottom: 10px;
         }
         .shop-info p {
             color: #666;
-            margin-bottom: 8px;
+            margin-bottom: 12px;
+            line-height: 1.6;
         }
         .section {
-            background: white;
-            padding: 25px;
-            border-radius: 10px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            background: #fff;
+            padding: 30px;
+            border: 2px solid #e0e0e0;
             margin-bottom: 30px;
         }
         .section h3 {
             color: #333;
             margin-bottom: 20px;
+            font-size: 20px;
+            font-weight: 600;
+            border-bottom: 2px solid #4a90e2;
+            padding-bottom: 10px;
         }
         .btn {
-            padding: 10px 20px;
-            border: none;
-            border-radius: 6px;
+            padding: 12px 24px;
+            border: 2px solid #4a90e2;
+            background: #fff;
+            color: #4a90e2;
             cursor: pointer;
             font-size: 14px;
             text-decoration: none;
             display: inline-block;
-            transition: transform 0.2s;
+            transition: all 0.3s;
+            font-weight: 500;
         }
         .btn:hover {
-            transform: translateY(-2px);
+            background: #4a90e2;
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(74, 144, 226, 0.3);
         }
         .btn-primary {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
+            background: #4a90e2;
+            color: #fff;
         }
-        .btn-success {
-            background: #4caf50;
-            color: white;
+        .btn-primary:hover {
+            background: #357abd;
+            border-color: #357abd;
         }
         table {
             width: 100%;
             border-collapse: collapse;
+            margin-top: 20px;
         }
         th, td {
-            padding: 12px;
+            padding: 15px;
             text-align: left;
-            border-bottom: 1px solid #eee;
+            border-bottom: 1px solid #e0e0e0;
         }
         th {
-            background: #f8f9fa;
+            background: #f5f7fa;
             font-weight: 600;
             color: #333;
+            border-bottom: 2px solid #4a90e2;
         }
         tr:hover {
             background: #f8f9fa;
         }
         .status {
-            padding: 4px 12px;
-            border-radius: 20px;
+            padding: 6px 14px;
+            border: 2px solid #e0e0e0;
             font-size: 12px;
             font-weight: 500;
         }
         .status-active {
-            background: #d4edda;
-            color: #155724;
+            background: #e8f5e8;
+            color: #2e7d32;
+            border-color: #4caf50;
         }
         .status-inactive {
-            background: #f8d7da;
-            color: #721c24;
+            background: #ffebee;
+            color: #c62828;
+            border-color: #f44336;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background: #fff;
+            padding: 30px;
+            border: 2px solid #e0e0e0;
+            width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .modal-content h3 {
+            margin-bottom: 20px;
+            color: #333;
+            font-size: 20px;
+            font-weight: 600;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #333;
+        }
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            font-size: 14px;
+            outline: none;
+            transition: all 0.3s;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: #4a90e2;
+        }
+        .form-group textarea {
+            height: 80px;
+            resize: vertical;
+        }
+        .modal-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: flex-end;
+            margin-top: 25px;
+        }
+        .btn-secondary {
+            border-color: #999;
+            color: #666;
+        }
+        .btn-secondary:hover {
+            background: #999;
+            color: #fff;
         }
     </style>
 </head>
 <body>
     <nav class="navbar">
         <div class="nav-container">
-            <div class="nav-brand">🏪 商家后台</div>
+            <div class="nav-brand">校园外卖系统</div>
             <div class="nav-menu">
-                <a href="/shop">店铺信息</a>
+                <a href="/shop" class="active">店铺信息</a>
                 <a href="/shop/dishes">菜品管理</a>
                 <a href="/shop/orders">订单管理</a>
                 <a href="/shop/comments">评价管理</a>
@@ -169,36 +272,36 @@
             <p th:text="'联系电话：' + ${shop.shopPhone}">联系电话</p>
             <p th:text="'营业时间：' + ${shop.businessHours}">营业时间</p>
             <p th:text="'店铺评分：' + ${shop.rating}">店铺评分</p>
-            <button class="btn btn-primary" onclick="openEditModal()" style="margin-top: 15px;">编辑店铺信息</button>
+            <button class="btn" onclick="openEditModal()" style="margin-top: 15px;">编辑店铺信息</button>
         </div>
         
         <!-- 编辑店铺信息弹窗 -->
-        <div id="editModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: center;">
-            <div style="background: white; padding: 30px; border-radius: 10px; width: 500px; max-height: 90vh; overflow-y: auto;">
-                <h3 style="margin-bottom: 20px;">编辑店铺信息</h3>
-                <div style="margin-bottom: 15px;">
-                    <label style="display: block; margin-bottom: 5px; font-weight: bold;">店铺名称</label>
-                    <input type="text" id="editShopName" th:value="${shop.shopName}" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
+        <div id="editModal" class="modal">
+            <div class="modal-content">
+                <h3>编辑店铺信息</h3>
+                <div class="form-group">
+                    <label>店铺名称</label>
+                    <input type="text" id="editShopName" th:value="${shop.shopName}">
                 </div>
-                <div style="margin-bottom: 15px;">
-                    <label style="display: block; margin-bottom: 5px; font-weight: bold;">店铺描述</label>
-                    <textarea id="editShopDesc" th:text="${shop.shopDesc}" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; height: 80px;"></textarea>
+                <div class="form-group">
+                    <label>店铺描述</label>
+                    <textarea id="editShopDesc" th:text="${shop.shopDesc}"></textarea>
                 </div>
-                <div style="margin-bottom: 15px;">
-                    <label style="display: block; margin-bottom: 5px; font-weight: bold;">店铺地址</label>
-                    <input type="text" id="editShopAddress" th:value="${shop.shopAddress}" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
+                <div class="form-group">
+                    <label>店铺地址</label>
+                    <input type="text" id="editShopAddress" th:value="${shop.shopAddress}">
                 </div>
-                <div style="margin-bottom: 15px;">
-                    <label style="display: block; margin-bottom: 5px; font-weight: bold;">联系电话</label>
-                    <input type="text" id="editShopPhone" th:value="${shop.shopPhone}" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
+                <div class="form-group">
+                    <label>联系电话</label>
+                    <input type="text" id="editShopPhone" th:value="${shop.shopPhone}">
                 </div>
-                <div style="margin-bottom: 15px;">
-                    <label style="display: block; margin-bottom: 5px; font-weight: bold;">营业时间</label>
-                    <input type="text" id="editBusinessHours" th:value="${shop.businessHours}" placeholder="如：09:00-22:00" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
+                <div class="form-group">
+                    <label>营业时间</label>
+                    <input type="text" id="editBusinessHours" th:value="${shop.businessHours}" placeholder="如：09:00-22:00">
                 </div>
-                <div style="margin-bottom: 20px;">
-                    <label style="display: block; margin-bottom: 5px; font-weight: bold;">店铺分类</label>
-                    <select id="editCategory" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
+                <div class="form-group">
+                    <label>店铺分类</label>
+                    <select id="editCategory">
                         <option value="中餐" th:selected="${shop.category == '中餐'}">中餐</option>
                         <option value="西餐" th:selected="${shop.category == '西餐'}">西餐</option>
                         <option value="快餐" th:selected="${shop.category == '快餐'}">快餐</option>
@@ -209,8 +312,8 @@
                         <option value="超市" th:selected="${shop.category == '超市'}">超市</option>
                     </select>
                 </div>
-                <div style="display: flex; gap: 10px; justify-content: flex-end;">
-                    <button class="btn" onclick="closeEditModal()" style="background: #6c757d; color: white;">取消</button>
+                <div class="modal-actions">
+                    <button class="btn btn-secondary" onclick="closeEditModal()">取消</button>
                     <button class="btn btn-primary" onclick="saveShopInfo()">保存</button>
                 </div>
             </div>
@@ -259,7 +362,7 @@
         <div class="section">
             <h3>菜品管理</h3>
             <a href="/shop/dishes" class="btn btn-primary">管理菜品</a>
-            <table style="margin-top: 20px;">
+            <table>
                 <thead>
                     <tr>
                         <th>菜品名称</th>
@@ -304,7 +407,7 @@
                         <td th:text="${order.status}">状态</td>
                         <td th:text="${order.createTime}">下单时间</td>
                         <td>
-                            <button th:if="${order.status == 1}" class="btn btn-success" th:onclick="'acceptOrder(' + ${order.id} + ')'">接单</button>
+                            <button th:if="${order.status == 1}" class="btn btn-primary" th:onclick="'acceptOrder(' + ${order.id} + ')'">接单</button>
                         </td>
                     </tr>
                 </tbody>
