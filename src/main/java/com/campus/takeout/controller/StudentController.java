@@ -66,11 +66,29 @@ public class StudentController {
         List<Message> messages = messageMapper.selectByShopId(id);
         List<Comment> comments = commentMapper.selectByTarget(id, 1); // 1 = 店铺评价
 
+        // 计算店铺平均评分
+        double avgRating = 0.0;
+        int commentCount = 0;
+        if (comments != null && !comments.isEmpty()) {
+            int totalRating = 0;
+            for (Comment comment : comments) {
+                if (comment.getRating() != null) {
+                    totalRating += comment.getRating();
+                    commentCount++;
+                }
+            }
+            if (commentCount > 0) {
+                avgRating = (double) totalRating / commentCount;
+            }
+        }
+
         model.addAttribute("shop", shop);
         model.addAttribute("dishes", dishes);
         model.addAttribute("messages", messages);
         model.addAttribute("comments", comments);
         model.addAttribute("user", user);
+        model.addAttribute("avgRating", String.format("%.1f", avgRating));
+        model.addAttribute("commentCount", commentCount);
 
         return "student/shop-detail";
     }
@@ -83,6 +101,13 @@ public class StudentController {
         }
 
         List<Order> orders = orderMapper.selectByUserId(user.getId());
+        
+        // 检查每个订单是否已评价
+        for (Order order : orders) {
+            int commentCount = commentMapper.countByOrderId(order.getId());
+            order.setIsCommented(commentCount > 0 ? 1 : 0);
+        }
+        
         model.addAttribute("orders", orders);
         model.addAttribute("user", user);
 
@@ -249,6 +274,12 @@ public class StudentController {
         User user = (User) session.getAttribute("user");
         if (user == null || !"student".equals(user.getRole())) {
             return "error";
+        }
+        
+        // 检查该订单是否已评价过
+        List<Comment> existingComments = commentMapper.selectByOrderId(orderId);
+        if (existingComments != null && !existingComments.isEmpty()) {
+            return "already_commented";
         }
         
         Comment comment = new Comment();

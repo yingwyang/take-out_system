@@ -38,4 +38,7 @@ public class Order {
     
     // 商家名称（用于展示）
     private String shopName;
+    
+    // 是否已评价
+    private Integer isCommented;
 }

@@ -395,6 +395,10 @@
             <h2 th:text="${shop != null ? shop.shopName : '商家名称'}" th:data-shop-id="${shop != null ? shop.id : 1}">商家名称</h2>
             <div class="shop-meta">
                 <span th:text="'分类：' + (${shop != null && shop.category != null ? shop.category : '未分类'})">分类</span>
+                <span style="margin-left: 20px;">
+                    <span style="color: #ff9800; font-weight: 600;">⭐ <span th:text="${avgRating}">0.0</span></span>
+                    <span style="color: #999; font-size: 14px;">（<span th:text="${commentCount}">0</span>条评价）</span>
+                </span>
             </div>
         </div>
 

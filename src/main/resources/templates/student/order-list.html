@@ -263,7 +263,8 @@
                     <button th:if="${order.status == 0}" class="btn" th:onclick="'payOrder(' + ${order.id} + ')'">立即支付</button>
                     <button th:if="${order.status == 0}" class="btn btn-danger" th:onclick="'cancelOrder(' + ${order.id} + ')'">取消订单</button>
                     <button th:if="${order.status == 4}" class="btn" th:onclick="'completeOrder(' + ${order.id} + ')'">确认收货</button>
-                    <button th:if="${order.status == 5}" class="btn btn-warning" th:onclick="'commentOrder(' + ${order.id} + ', ' + ${order.shopId} + ')'">评价订单</button>
+                    <button th:if="${order.status == 5 && order.isCommented == 0}" class="btn btn-warning" th:onclick="'commentOrder(' + ${order.id} + ', ' + ${order.shopId} + ')'">评价订单</button>
+                    <span th:if="${order.status == 5 && order.isCommented == 1}" style="color: #27ae60; font-weight: 600;">✓ 已评价</span>
                 </div>
             </div>
         </div>
@@ -387,6 +388,10 @@
             .then(result => {
                 if (result === 'success') {
                     alert('评价提交成功！');
+                    closeCommentModal();
+                    location.reload();
+                } else if (result === 'already_commented') {
+                    alert('该订单已评价过，不能重复评价！');
                     closeCommentModal();
                     location.reload();
                 } else {

@@ -55,4 +55,7 @@ public interface CommentMapper {
     
     @Delete("DELETE FROM comment WHERE user_id = #{userId}")
     int deleteByUserId(Long userId);
+    
+    @Select("SELECT COUNT(*) FROM comment WHERE order_id = #{orderId}")
+    int countByOrderId(Long orderId);
 }
