@@ -134,11 +134,15 @@ public class StudentController {
             return "error";
         }
         
-        // 先计算总金额
+        // 先检查库存并计算总金额
         BigDecimal totalAmount = new BigDecimal("2.00"); // 配送费
         for (int i = 0; i < dishIds.size(); i++) {
             Dish dish = dishMapper.selectById(dishIds.get(i));
             if (dish != null) {
+                // 检查库存
+                if (dish.getStock() == null || dish.getStock() < quantities.get(i)) {
+                    return "库存不足：" + dish.getDishName() + "（剩余" + (dish.getStock() != null ? dish.getStock() : 0) + "份）";
+                }
                 totalAmount = totalAmount.add(dish.getPrice().multiply(new BigDecimal(quantities.get(i))));
             }
         }
