@@ -85,4 +85,20 @@ public interface ShopMapper {
         @Result(property = "salesCount", column = "sales_count")
     })
     List<Shop> searchByName(String keyword);
+
+    @Select("SELECT * FROM shop WHERE status = 1 OR status IS NULL")
+    @Results({
+        @Result(property = "userId", column = "user_id"),
+        @Result(property = "shopName", column = "shop_name"),
+        @Result(property = "shopDesc", column = "shop_desc"),
+        @Result(property = "shopAddress", column = "shop_address"),
+        @Result(property = "shopPhone", column = "shop_phone"),
+        @Result(property = "shopImage", column = "shop_image"),
+        @Result(property = "businessHours", column = "business_hours"),
+        @Result(property = "salesCount", column = "sales_count")
+    })
+    List<Shop> selectActiveShops();
+
+    @Update("UPDATE shop SET status = #{status} WHERE id = #{id}")
+    int updateStatus(@Param("id") Long id, @Param("status") Integer status);
 }

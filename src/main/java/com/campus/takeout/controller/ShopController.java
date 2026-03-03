@@ -386,6 +386,29 @@ public class ShopController {
         return "error";
     }
 
+    @PostMapping("/status/toggle")
+    @ResponseBody
+    public String toggleStatus(HttpSession session) {
+        User user = (User) session.getAttribute("user");
+        if (user == null || !"shop".equals(user.getRole())) {
+            return "error";
+        }
+
+        Shop shop = shopMapper.selectByUserId(user.getId());
+        if (shop == null) {
+            return "error";
+        }
+
+        // 切换状态：1->0 或 0->1（默认为1营业中）
+        Integer currentStatus = shop.getStatus();
+        Integer newStatus = (currentStatus == null || currentStatus == 1) ? 0 : 1;
+
+        if (shopMapper.updateStatus(shop.getId(), newStatus) > 0) {
+            return "success";
+        }
+        return "error";
+    }
+
     @GetMapping("/messages")
     public String messageManagement(HttpSession session, Model model) {
         User user = (User) session.getAttribute("user");

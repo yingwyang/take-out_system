@@ -42,8 +42,8 @@ public class StudentController {
             return "redirect:/login";
         }
         
-        // 获取所有商家
-        List<Shop> shops = shopMapper.selectAll();
+        // 获取所有营业中的商家
+        List<Shop> shops = shopMapper.selectActiveShops();
         model.addAttribute("shops", shops);
         model.addAttribute("user", user);
         
@@ -58,6 +58,10 @@ public class StudentController {
         }
 
         Shop shop = shopMapper.selectById(id);
+        // 检查店铺是否休息中
+        if (shop != null && shop.getStatus() != null && shop.getStatus() == 0) {
+            return "redirect:/student";
+        }
         List<Dish> dishes = dishMapper.selectActiveByShopId(id);
         List<Message> messages = messageMapper.selectByShopId(id);
         List<Comment> comments = commentMapper.selectByTarget(id, 1); // 1 = 店铺评价

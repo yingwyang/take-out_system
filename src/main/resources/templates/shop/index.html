@@ -249,7 +249,11 @@
                 </div>
                 <div class="info-item">
                     <label>营业状态</label>
-                    <span class="status-badge status-normal">营业中</span>
+                    <span th:class="'status-badge ' + (${shop.status == null || shop.status == 1} ? 'status-normal' : 'status-closed')" 
+                          th:text="${shop.status == null || shop.status == 1} ? '营业中' : '休息中'"
+                          id="shopStatus">营业中</span>
+                    <button class="btn" style="margin-left: 10px; padding: 6px 16px; font-size: 13px;" 
+                            onclick="toggleShopStatus()">切换状态</button>
                 </div>
                 <div class="info-item">
                     <label>店铺地址</label>
@@ -270,5 +274,29 @@
             </div>
         </div>
     </div>
+
+    <script>
+        function toggleShopStatus() {
+            if (!confirm('确定要切换营业状态吗？')) {
+                return;
+            }
+
+            fetch('/shop/status/toggle', {
+                method: 'POST'
+            })
+            .then(response => response.text())
+            .then(result => {
+                if (result === 'success') {
+                    alert('营业状态已切换');
+                    location.reload();
+                } else {
+                    alert('操作失败');
+                }
+            })
+            .catch(error => {
+                alert('操作失败：' + error);
+            });
+        }
+    </script>
 </body>
 </html>

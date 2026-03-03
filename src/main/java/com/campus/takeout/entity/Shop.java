@@ -16,6 +16,7 @@ public class Shop {
     private BigDecimal rating;
     private Integer salesCount;
     private String category;
+    private Integer status; // 营业状态：1-营业中，0-休息中
     
     // 关联用户
     private User user;
