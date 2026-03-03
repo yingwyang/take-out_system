@@ -228,10 +228,6 @@
                     <div class="stat-label">总配送单数</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-value" th:text="${delivery != null ? delivery.rating : '5.0'}">5.0</div>
-                    <div class="stat-label">平均评分</div>
-                </div>
-                <div class="stat-card">
                     <div class="stat-value" th:text="${myOrders != null ? #lists.size(myOrders) : 0}">0</div>
                     <div class="stat-label">本月配送</div>
                 </div>

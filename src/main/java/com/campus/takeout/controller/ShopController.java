@@ -419,9 +419,29 @@ public class ShopController {
         }
 
         List<Comment> comments = commentMapper.selectByTarget(shop.getId(), 1);
+
+        // 计算平均评分
+        double avgRating = 5.0;
+        if (comments != null && !comments.isEmpty()) {
+            double sum = 0;
+            int count = 0;
+            for (Comment comment : comments) {
+                if (comment.getRating() != null) {
+                    sum += comment.getRating();
+                    count++;
+                }
+            }
+            if (count > 0) {
+                avgRating = sum / count;
+                // 保留一位小数
+                avgRating = Math.round(avgRating * 10) / 10.0;
+            }
+        }
+
         model.addAttribute("comments", comments);
         model.addAttribute("shop", shop);
         model.addAttribute("user", user);
+        model.addAttribute("avgRating", avgRating);
 
         return "shop/comments";
     }
