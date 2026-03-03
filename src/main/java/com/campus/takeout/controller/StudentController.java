@@ -223,7 +223,7 @@ public class StudentController {
         
         Order order = orderMapper.selectById(id);
         if (order != null && order.getUserId().equals(user.getId()) && order.getStatus() == 4) {
-            orderMapper.updateStatus(id, 5); // 已完成
+            orderMapper.updateStatusAndCompleteTime(id, 5); // 已完成，同时设置完成时间
             return "success";
         }
         

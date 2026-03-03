@@ -134,6 +134,9 @@ public interface OrderMapper {
     @Update("UPDATE `order` SET status = #{status} WHERE id = #{id}")
     int updateStatus(@Param("id") Long id, @Param("status") Integer status);
     
+    @Update("UPDATE `order` SET status = #{status}, complete_time = NOW() WHERE id = #{id}")
+    int updateStatusAndCompleteTime(@Param("id") Long id, @Param("status") Integer status);
+    
     @Select("SELECT * FROM `order` WHERE status = 2 ORDER BY create_time DESC")
     @Results({
         @Result(property = "orderNo", column = "order_no"),
