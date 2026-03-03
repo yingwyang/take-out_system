@@ -9,7 +9,12 @@ import org.springframework.web.bind.annotation.*;
 
 import javax.servlet.http.HttpSession;
 import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @Controller
 @RequestMapping("/shop")
@@ -51,15 +56,48 @@ public class ShopController {
         
         // 获取店铺菜品
         List<Dish> dishes = dishMapper.selectByShopId(shop.getId());
-        
+
         // 获取店铺订单
         List<Order> orders = orderMapper.selectByShopId(shop.getId());
-        
+
+        // 计算统计数据
+        Map<String, Object> stats = new HashMap<>();
+
+        // 今日订单数
+        LocalDateTime todayStart = LocalDateTime.of(LocalDate.now(), LocalTime.MIN);
+        LocalDateTime todayEnd = LocalDateTime.of(LocalDate.now(), LocalTime.MAX);
+        long todayOrders = orders.stream()
+                .filter(o -> o.getCreateTime() != null
+                        && !o.getCreateTime().isBefore(todayStart)
+                        && !o.getCreateTime().isAfter(todayEnd))
+                .count();
+        stats.put("todayOrders", todayOrders);
+
+        // 今日收入
+        BigDecimal todayIncome = orders.stream()
+                .filter(o -> o.getCreateTime() != null
+                        && !o.getCreateTime().isBefore(todayStart)
+                        && !o.getCreateTime().isAfter(todayEnd)
+                        && o.getStatus() >= 2)
+                .map(Order::getTotalAmount)
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
+        stats.put("todayIncome", todayIncome);
+
+        // 待处理订单（状态1-已支付待接单）
+        long pendingOrders = orders.stream()
+                .filter(o -> o.getStatus() != null && o.getStatus() == 1)
+                .count();
+        stats.put("pendingOrders", pendingOrders);
+
+        // 菜品数量
+        stats.put("dishCount", dishes.size());
+
         model.addAttribute("shop", shop);
         model.addAttribute("dishes", dishes);
         model.addAttribute("orders", orders);
+        model.addAttribute("stats", stats);
         model.addAttribute("user", user);
-        
+
         return "shop/index";
     }
     

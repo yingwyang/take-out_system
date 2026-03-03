@@ -13,14 +13,14 @@
         body {
             font-family: 'Microsoft YaHei', Arial, sans-serif;
             background: #f5f7fa;
+            min-height: 100vh;
             color: #333;
         }
         .navbar {
-            background: #fff;
-            color: #333;
+            background: #4a90e2;
+            color: #fff;
             padding: 0;
-            border-bottom: 3px solid #4a90e2;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
         }
         .nav-container {
             max-width: 1200px;
@@ -33,14 +33,13 @@
         }
         .nav-brand {
             font-size: 24px;
-            font-weight: bold;
-            color: #4a90e2;
+            font-weight: 600;
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
         }
         .nav-brand::before {
-            content: '🛵';
+            content: '🚚';
             font-size: 28px;
         }
         .nav-menu {
@@ -49,7 +48,7 @@
             align-items: center;
         }
         .nav-menu a {
-            color: #666;
+            color: rgba(255,255,255,0.9);
             text-decoration: none;
             transition: all 0.3s;
             padding: 10px 20px;
@@ -57,14 +56,21 @@
             font-weight: 500;
         }
         .nav-menu a:hover, .nav-menu a.active {
-            color: #4a90e2;
-            border-color: #4a90e2;
-            background: rgba(74, 144, 226, 0.05);
+            color: #fff;
+            border-color: rgba(255,255,255,0.5);
+            background: rgba(255,255,255,0.1);
         }
         .user-info {
             display: flex;
             align-items: center;
             gap: 15px;
+            margin-left: 20px;
+            padding-left: 20px;
+            border-left: 2px solid rgba(255,255,255,0.3);
+        }
+        .user-info span {
+            color: #fff;
+            font-weight: 600;
         }
         .container {
             max-width: 1200px;
@@ -73,7 +79,7 @@
         }
         .page-header {
             margin-bottom: 30px;
-            padding: 25px 30px;
+            padding: 30px;
             background: #fff;
             border: 2px solid #e0e0e0;
         }
@@ -90,7 +96,7 @@
         }
         .stat-card {
             background: #fff;
-            padding: 25px;
+            padding: 30px;
             border: 2px solid #e0e0e0;
             transition: all 0.3s;
         }
@@ -120,8 +126,13 @@
             margin-bottom: 20px;
             font-size: 20px;
             font-weight: 600;
+            padding-bottom: 15px;
             border-bottom: 2px solid #4a90e2;
-            padding-bottom: 10px;
+        }
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
         }
         .btn {
             padding: 12px 24px;
@@ -130,71 +141,63 @@
             color: #4a90e2;
             cursor: pointer;
             font-size: 14px;
-            font-weight: 500;
             text-decoration: none;
             display: inline-block;
             transition: all 0.3s;
+            font-weight: 500;
         }
         .btn:hover {
             background: #4a90e2;
             color: #fff;
             box-shadow: 0 4px 12px rgba(74, 144, 226, 0.3);
         }
-        .btn-primary {
-            background: #4a90e2;
-            color: #fff;
-        }
-        .btn-primary:hover {
-            background: #357abd;
-            border-color: #357abd;
-        }
         .btn-success {
-            background: #4caf50;
-            color: #fff;
             border-color: #4caf50;
+            color: #4caf50;
         }
         .btn-success:hover {
-            background: #45a049;
-            border-color: #45a049;
-        }
-        .status-toggle {
-            display: flex;
-            align-items: center;
-            gap: 15px;
+            background: #4caf50;
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
         }
         .status-badge {
-            padding: 8px 16px;
-            border: 2px solid #e0e0e0;
-            font-size: 14px;
-            font-weight: 500;
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 0;
+            font-size: 12px;
+            font-weight: 600;
         }
         .status-working {
             background: #e8f5e8;
             color: #2e7d32;
-            border-color: #4caf50;
+            border: 2px solid #4caf50;
         }
         .status-resting {
             background: #fff3e0;
             color: #ef6c00;
-            border-color: #ff9800;
+            border: 2px solid #ff9800;
         }
-        table {
-            width: 100%;
-            border-collapse: collapse;
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
         }
-        th, td {
-            padding: 15px;
-            text-align: left;
-            border-bottom: 1px solid #e0e0e0;
-        }
-        th {
-            background: #f5f7fa;
-            font-weight: 600;
-            color: #333;
-            border-bottom: 2px solid #4a90e2;
-        }
-        tr:hover {
+        .info-item {
+            padding: 20px;
             background: #f8f9fa;
+            border: 2px solid #e0e0e0;
+        }
+        .info-item label {
+            display: block;
+            color: #666;
+            font-size: 13px;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        .info-item span {
+            color: #333;
+            font-size: 16px;
+            font-weight: 600;
         }
     </style>
 </head>
@@ -204,101 +207,69 @@
             <div class="nav-brand">校园外卖系统</div>
             <div class="nav-menu">
                 <a href="/delivery" class="active">首页</a>
-                <a href="/delivery/orders">待接单</a>
+                <a href="/delivery/orders">待接订单</a>
                 <a href="/delivery/records">配送记录</a>
-                <a href="/logout">退出</a>
+                <div class="user-info">
+                    <span th:text="${user.realName}">配送员</span>
+                    <a href="/logout">退出</a>
+                </div>
             </div>
         </div>
     </nav>
 
     <div class="container">
         <div class="page-header">
-            <h2>配送中心</h2>
+            <h2>配送员控制台</h2>
         </div>
 
         <div class="stats-grid">
             <div class="stat-card">
-                <h3>配送单数</h3>
-                <div class="stat-value" th:text="${stats.deliveryCount}">0</div>
+                <h3>今日接单</h3>
+                <div class="stat-value" th:text="${stats.todayOrders}">0</div>
             </div>
             <div class="stat-card">
-                <h3>评分</h3>
-                <div class="stat-value" th:text="${stats.rating}">5.0</div>
+                <h3>今日收入</h3>
+                <div class="stat-value" th:text="'¥' + ${stats.todayIncome}">¥0</div>
+            </div>
+            <div class="stat-card">
+                <h3>总接单数</h3>
+                <div class="stat-value" th:text="${stats.totalOrders}">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>待完成</h3>
+                <div class="stat-value" th:text="${stats.pendingOrders}">0</div>
             </div>
         </div>
 
         <div class="section">
-            <h3>工作状态</h3>
-            <div class="status-toggle">
-                <span class="status-badge" 
-                      th:classappend="${delivery.status == 1 ? 'status-working' : 'status-resting'}"
-                      th:text="${delivery.status == 1 ? '工作中' : '休息中'}">
-                    状态
-                </span>
-                <button class="btn btn-primary" onclick="toggleStatus()">
-                    切换状态
-                </button>
+            <h3>配送员信息</h3>
+            <div class="info-grid">
+                <div class="info-item">
+                    <label>姓名</label>
+                    <span th:text="${user.realName}">姓名</span>
+                </div>
+                <div class="info-item">
+                    <label>联系电话</label>
+                    <span th:text="${user.phone}">电话</span>
+                </div>
+                <div class="info-item">
+                    <label>工作状态</label>
+                    <span th:class="'status-badge ' + (${delivery.status == 1} ? 'status-working' : 'status-resting')" th:text="${delivery.status == 1} ? '工作中' : '休息中'">工作中</span>
+                </div>
+                <div class="info-item">
+                    <label>配送评分</label>
+                    <span th:text="${delivery.rating != null ? delivery.rating : '5.0'} + ' 分'">5.0 分</span>
+                </div>
             </div>
         </div>
 
         <div class="section">
-            <h3>我的配送订单</h3>
-            <table>
-                <thead>
-                    <tr>
-                        <th>订单号</th>
-                        <th>配送地址</th>
-                        <th>状态</th>
-                        <th>操作</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr th:each="order : ${myOrders}">
-                        <td th:text="${order.orderNo}">订单号</td>
-                        <td th:text="${order.address}">地址</td>
-                        <td th:text="${order.status}">状态</td>
-                        <td>
-                            <button th:if="${order.status == 3}" class="btn btn-success" th:onclick="'completeOrder(' + ${order.id} + ')'">确认送达</button>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
+            <h3>快捷操作</h3>
+            <div class="action-buttons">
+                <a href="/delivery/orders" class="btn btn-success">查看待接订单</a>
+                <a href="/delivery/records" class="btn">配送记录</a>
+            </div>
         </div>
     </div>
-
-    <script>
-        function toggleStatus() {
-            const currentStatus = document.querySelector('.status-badge').textContent.trim() === '工作中' ? 1 : 0;
-            const newStatus = currentStatus === 1 ? 0 : 1;
-            
-            fetch('/delivery/status/update?status=' + newStatus, {
-                method: 'POST'
-            }).then(response => response.text())
-            .then(result => {
-                if (result === 'success') {
-                    alert('状态切换成功！');
-                    location.reload();
-                } else {
-                    alert('操作失败！');
-                }
-            });
-        }
-
-        function completeOrder(id) {
-            if (confirm('确定该订单已送达吗？')) {
-                fetch('/delivery/order/complete/' + id, {
-                    method: 'POST'
-                }).then(response => response.text())
-                .then(result => {
-                    if (result === 'success') {
-                        alert('订单已完成！');
-                        location.reload();
-                    } else {
-                        alert('操作失败！');
-                    }
-                });
-            }
-        }
-    </script>
 </body>
 </html>

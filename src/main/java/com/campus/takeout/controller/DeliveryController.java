@@ -8,6 +8,10 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
 import javax.servlet.http.HttpSession;
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -44,17 +48,35 @@ public class DeliveryController {
             deliveryMapper.insert(delivery);
         }
         
-        // 获取配送员统计
-        Map<String, Object> stats = new HashMap<>();
-        stats.put("deliveryCount", delivery.getDeliveryCount());
-        stats.put("rating", delivery.getRating());
-        
-        // 获取待配送订单（已支付/商家已接单的订单）
-        // 这里简化处理，实际应该查询状态为1或2的订单
-        
         // 获取我的配送订单
         List<Order> myOrders = orderMapper.selectByDeliveryId(delivery.getId());
-        
+
+        // 获取配送员统计
+        Map<String, Object> stats = new HashMap<>();
+
+        // 今日接单数
+        LocalDateTime todayStart = LocalDateTime.of(LocalDate.now(), LocalTime.MIN);
+        LocalDateTime todayEnd = LocalDateTime.of(LocalDate.now(), LocalTime.MAX);
+        long todayOrders = myOrders.stream()
+                .filter(o -> o.getCreateTime() != null
+                        && !o.getCreateTime().isBefore(todayStart)
+                        && !o.getCreateTime().isAfter(todayEnd))
+                .count();
+        stats.put("todayOrders", todayOrders);
+
+        // 今日收入（假设每单配送费5元）
+        BigDecimal todayIncome = BigDecimal.valueOf(todayOrders * 5);
+        stats.put("todayIncome", todayIncome);
+
+        // 总接单数
+        stats.put("totalOrders", delivery.getDeliveryCount() != null ? delivery.getDeliveryCount() : 0);
+
+        // 待完成订单（状态3-配送中）
+        long pendingOrders = myOrders.stream()
+                .filter(o -> o.getStatus() != null && o.getStatus() == 3)
+                .count();
+        stats.put("pendingOrders", pendingOrders);
+
         model.addAttribute("delivery", delivery);
         model.addAttribute("stats", stats);
         model.addAttribute("myOrders", myOrders);
