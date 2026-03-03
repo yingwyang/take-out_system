@@ -126,6 +126,26 @@
             color: #2e7d32;
             border-color: #4caf50;
         }
+        .status-3 {
+            background: #fff3e0;
+            color: #e65100;
+            border-color: #ff9800;
+        }
+        .btn-deliver {
+            background: #4caf50;
+            color: white;
+            border: 2px solid #4caf50;
+            padding: 8px 20px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+        .btn-deliver:hover {
+            background: #45a049;
+            box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+        }
         .record-info {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -245,10 +265,11 @@
                         </div>
                         <div class="record-info-item">
                             <span class="record-info-label">完成时间：</span>
-                            <span th:if="${order.completeTime != null}" th:text="${#strings.substring(order.completeTime.toString(), 0, 16).replace('T', ' ')}">2024-01-01 12:00</span>
-                            <span th:if="${order.completeTime == null}">未完成</span>
+                            <span th:if="${order.arriveTime != null}" th:text="${#strings.substring(order.arriveTime.toString(), 0, 16).replace('T', ' ')}">2024-01-01 12:00</span>
+                            <span th:if="${order.arriveTime == null}">-</span>
                         </div>
                     </div>
+                    <button th:if="${order.status == 3}" class="btn-deliver" th:onclick="'deliverOrder(' + ${order.id} + ')'">确认送达</button>
                 </div>
             </div>
             
@@ -259,5 +280,29 @@
             </div>
         </div>
     </div>
+
+    <script>
+        function deliverOrder(orderId) {
+            if (!confirm('确认已送达该订单？')) {
+                return;
+            }
+
+            fetch('/delivery/order/deliver/' + orderId, {
+                method: 'POST'
+            })
+            .then(response => response.text())
+            .then(result => {
+                if (result === 'success') {
+                    alert('订单已标记为送达');
+                    location.reload();
+                } else {
+                    alert(result || '操作失败');
+                }
+            })
+            .catch(error => {
+                alert('操作失败：' + error);
+            });
+        }
+    </script>
 </body>
 </html>

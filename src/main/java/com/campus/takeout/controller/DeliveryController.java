@@ -219,8 +219,39 @@ public class DeliveryController {
         
         Delivery delivery = deliveryMapper.selectByUserId(user.getId());
         delivery.setStatus(status);
-        
+
         if (deliveryMapper.update(delivery) > 0) {
+            return "success";
+        }
+        return "error";
+    }
+
+    @PostMapping("/order/deliver/{id}")
+    @ResponseBody
+    public String deliverOrder(@PathVariable Long id, HttpSession session) {
+        User user = (User) session.getAttribute("user");
+        if (user == null || !"delivery".equals(user.getRole())) {
+            return "error";
+        }
+
+        Order order = orderMapper.selectById(id);
+        if (order == null) {
+            return "订单不存在";
+        }
+
+        // 验证权限
+        Delivery delivery = deliveryMapper.selectByUserId(user.getId());
+        if (delivery == null || !order.getDeliveryId().equals(delivery.getId())) {
+            return "无权操作此订单";
+        }
+
+        // 只能配送状态为3（配送中）的订单
+        if (order.getStatus() != 3) {
+            return "订单状态不正确";
+        }
+
+        // 更新订单状态为已送达（4），并设置送达时间
+        if (orderMapper.updateStatusAndArriveTime(id, 4) > 0) {
             return "success";
         }
         return "error";

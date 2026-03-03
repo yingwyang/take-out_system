@@ -228,6 +228,49 @@
             color: #c62828;
             border-color: #f44336;
         }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+        .modal-content {
+            background-color: #fff;
+            margin: 15% auto;
+            padding: 30px;
+            border: 2px solid #4caf50;
+            width: 400px;
+            max-width: 90%;
+        }
+        .modal-header {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        .modal-header h3 {
+            color: #333;
+            font-size: 20px;
+        }
+        .modal-body {
+            margin-bottom: 20px;
+        }
+        .modal-footer {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+        .btn-close {
+            background: #e0e0e0;
+            color: #333;
+            border-color: #e0e0e0;
+        }
+        .btn-close:hover {
+            background: #bdbdbd;
+        }
     </style>
 </head>
 <body>
@@ -302,7 +345,11 @@
                         </div>
                         <span class="status-badge" th:classappend="'status-' + ${dish.status}" th:text="${dish.status == 1 ? '上架中' : '已下架'}">上架中</span>
                     </div>
-                    <div class="dish-stock" th:text="'库存：' + ${dish.stock} + '份'">库存：100份</div>
+                    <div class="dish-stock">
+                        <span th:text="'库存：' + ${dish.stock} + '份'"></span>
+                        <button class="btn btn-sm" style="margin-left: 10px; padding: 4px 12px; font-size: 12px;" 
+                                th:onclick="'editStock(' + ${dish.id} + ', ' + ${dish.stock} + ')'">修改库存</button>
+                    </div>
                     <div class="dish-actions">
                         <button class="btn btn-secondary btn-sm" th:onclick="'toggleStatus(' + ${dish.id} + ')'" th:text="${dish.status == 1 ? '下架' : '上架'}">下架</button>
                         <button class="btn btn-danger btn-sm" th:onclick="'deleteDish(' + ${dish.id} + ')'">删除</button>
@@ -317,7 +364,27 @@
             </div>
         </div>
     </div>
-    
+
+    <!-- 修改库存弹窗 -->
+    <div id="stockModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>修改库存</h3>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>库存数量</label>
+                    <input type="number" id="stockInput" min="0" required placeholder="请输入库存数量">
+                    <input type="hidden" id="dishIdInput">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-close" onclick="closeStockModal()">取消</button>
+                <button class="btn btn-primary" onclick="saveStock()">保存</button>
+            </div>
+        </div>
+    </div>
+
     <script>
         document.getElementById('addDishForm').addEventListener('submit', function(e) {
             e.preventDefault();
@@ -357,7 +424,7 @@
             if (!confirm('确定要删除这个菜品吗？')) {
                 return;
             }
-            
+
             fetch('/shop/dish/delete/' + id, {
                 method: 'POST'
             })
@@ -370,6 +437,55 @@
                     alert('删除失败');
                 }
             });
+        }
+
+        // 修改库存功能
+        function editStock(dishId, currentStock) {
+            document.getElementById('dishIdInput').value = dishId;
+            document.getElementById('stockInput').value = currentStock;
+            document.getElementById('stockModal').style.display = 'block';
+        }
+
+        function closeStockModal() {
+            document.getElementById('stockModal').style.display = 'none';
+        }
+
+        function saveStock() {
+            const dishId = document.getElementById('dishIdInput').value;
+            const stock = document.getElementById('stockInput').value;
+
+            if (stock === '' || stock < 0) {
+                alert('请输入有效的库存数量');
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('stock', stock);
+
+            fetch('/shop/dish/stock/' + dishId, {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.text())
+            .then(result => {
+                if (result === 'success') {
+                    alert('库存修改成功');
+                    location.reload();
+                } else {
+                    alert(result || '修改失败');
+                }
+            })
+            .catch(error => {
+                alert('修改失败：' + error);
+            });
+        }
+
+        // 点击弹窗外部关闭弹窗
+        window.onclick = function(event) {
+            const modal = document.getElementById('stockModal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
         }
     </script>
 </body>

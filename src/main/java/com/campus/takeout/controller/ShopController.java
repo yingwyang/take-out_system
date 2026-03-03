@@ -230,7 +230,68 @@ public class ShopController {
         }
         return "error";
     }
-    
+
+    @PostMapping("/dish/stock/{id}")
+    @ResponseBody
+    public String updateStock(@PathVariable Long id,
+                              @RequestParam Integer stock,
+                              HttpSession session) {
+        User user = (User) session.getAttribute("user");
+        if (user == null || !"shop".equals(user.getRole())) {
+            return "error";
+        }
+
+        Dish dish = dishMapper.selectById(id);
+        if (dish == null) {
+            return "error";
+        }
+
+        // 验证权限
+        Shop shop = shopMapper.selectByUserId(user.getId());
+        if (!dish.getShopId().equals(shop.getId())) {
+            return "error";
+        }
+
+        if (stock < 0) {
+            return "库存不能为负数";
+        }
+
+        dish.setStock(stock);
+
+        if (dishMapper.update(dish) > 0) {
+            return "success";
+        }
+        return "error";
+    }
+
+    @PostMapping("/dish/toggle/{id}")
+    @ResponseBody
+    public String toggleDishStatus(@PathVariable Long id, HttpSession session) {
+        User user = (User) session.getAttribute("user");
+        if (user == null || !"shop".equals(user.getRole())) {
+            return "error";
+        }
+
+        Dish dish = dishMapper.selectById(id);
+        if (dish == null) {
+            return "error";
+        }
+
+        // 验证权限
+        Shop shop = shopMapper.selectByUserId(user.getId());
+        if (!dish.getShopId().equals(shop.getId())) {
+            return "error";
+        }
+
+        // 切换状态：1->0 或 0->1
+        dish.setStatus(dish.getStatus() == 1 ? 0 : 1);
+
+        if (dishMapper.update(dish) > 0) {
+            return "success";
+        }
+        return "error";
+    }
+
     @PostMapping("/order/accept/{id}")
     @ResponseBody
     public String acceptOrder(@PathVariable Long id, HttpSession session) {
