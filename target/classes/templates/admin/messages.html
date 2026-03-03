@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>留言管理 - 校园外卖系统</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background: #f5f5f5;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .header h1 {
+            font-size: 24px;
+        }
+        .nav {
+            background: white;
+            padding: 15px 30px;
+            border-bottom: 1px solid #ddd;
+            display: flex;
+            gap: 30px;
+        }
+        .nav a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .nav a:hover {
+            color: #667eea;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .card h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+        .message-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .message-item {
+            border: 1px solid #eee;
+            border-radius: 8px;
+            padding: 20px;
+            background: #fafafa;
+        }
+        .message-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            color: #666;
+            font-size: 14px;
+        }
+        .message-content {
+            color: #333;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        .message-reply {
+            background: #e8f4f8;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+        .message-reply-label {
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+        .btn-sm {
+            padding: 5px 10px;
+            font-size: 12px;
+        }
+        .reply-form {
+            margin-top: 15px;
+            display: none;
+        }
+        .reply-form textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            resize: vertical;
+            min-height: 80px;
+            margin-bottom: 10px;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+        .badge {
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-size: 12px;
+        }
+        .badge-warning {
+            background: #ffc107;
+            color: #333;
+        }
+        .badge-success {
+            background: #28a745;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🏪 校园外卖配送管理系统</h1>
+        <div>
+            <span th:text="'欢迎，' + ${user.realName}">欢迎，管理员</span>
+            <a href="/logout" style="color: white; margin-left: 20px; text-decoration: none;">退出</a>
+        </div>
+    </div>
+    
+    <div class="nav">
+        <a href="/admin">📊 数据统计</a>
+        <a href="/admin/users">👥 用户管理</a>
+        <a href="/admin/orders">📋 订单管理</a>
+        <a href="/admin/messages" style="color: #667eea;">💬 留言管理</a>
+    </div>
+    
+    <div class="container">
+        <div class="card">
+            <h2>💬 留言管理</h2>
+            
+            <div class="message-list" th:if="${not #lists.isEmpty(messages)}">
+                <div class="message-item" th:each="message : ${messages}">
+                    <div class="message-header">
+                        <span>
+                            <strong th:text="${message.userName}">用户名</strong>
+                            <span class="badge badge-warning" th:if="${message.reply == null}">待回复</span>
+                            <span class="badge badge-success" th:if="${message.reply != null}">已回复</span>
+                        </span>
+                        <span th:text="${#dates.format(message.createTime, 'yyyy-MM-dd HH:mm')}">2024-01-01 12:00</span>
+                    </div>
+                    <div class="message-content" th:text="${message.content}">留言内容</div>
+                    
+                    <div class="message-reply" th:if="${message.reply != null}">
+                        <div class="message-reply-label">📝 管理员回复：</div>
+                        <div th:text="${message.reply}">回复内容</div>
+                    </div>
+                    
+                    <div th:if="${message.reply == null}">
+                        <button class="btn btn-primary btn-sm" th:onclick="'showReplyForm(' + ${message.id} + ')'">回复</button>
+                        <div class="reply-form" th:id="'replyForm' + ${message.id}">
+                            <textarea th:id="'replyContent' + ${message.id}" placeholder="请输入回复内容..."></textarea>
+                            <button class="btn btn-primary btn-sm" th:onclick="'submitReply(' + ${message.id} + ')'">提交回复</button>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-danger btn-sm" th:onclick="'deleteMessage(' + ${message.id} + ')'" style="margin-top: 10px;">删除</button>
+                </div>
+            </div>
+            
+            <div class="empty-state" th:if="${#lists.isEmpty(messages)}">
+                <div style="font-size: 64px; margin-bottom: 20px;">💬</div>
+                <h3>暂无留言</h3>
+                <p>还没有用户提交留言</p>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function showReplyForm(id) {
+            document.getElementById('replyForm' + id).style.display = 'block';
+        }
+        
+        function submitReply(id) {
+            const reply = document.getElementById('replyContent' + id).value;
+            if (!reply.trim()) {
+                alert('请输入回复内容');
+                return;
+            }
+            
+            fetch('/admin/message/reply/' + id, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: 'reply=' + encodeURIComponent(reply)
+            })
+            .then(response => response.text())
+            .then(result => {
+                if (result === 'success') {
+                    alert('回复成功');
+                    location.reload();
+                } else {
+                    alert('回复失败');
+                }
+            });
+        }
+        
+        function deleteMessage(id) {
+            if (!confirm('确定要删除这条留言吗？')) {
+                return;
+            }
+            
+            fetch('/admin/message/delete/' + id, {
+                method: 'POST'
+            })
+            .then(response => response.text())
+            .then(result => {
+                if (result === 'success') {
+                    alert('删除成功');
+                    location.reload();
+                } else {
+                    alert('删除失败');
+                }
+            });
+        }
+    </script>
+</body>
+</html>
