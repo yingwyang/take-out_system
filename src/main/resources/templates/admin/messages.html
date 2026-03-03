@@ -165,11 +165,11 @@
                 <div class="message-item" th:each="message : ${messages}">
                     <div class="message-header">
                         <span>
-                            <strong th:text="${message.userName}">用户名</strong>
+                            <strong th:text="${message.user != null ? message.user.realName : '匿名用户'}">用户名</strong>
                             <span class="badge badge-warning" th:if="${message.reply == null}">待回复</span>
                             <span class="badge badge-success" th:if="${message.reply != null}">已回复</span>
                         </span>
-                        <span th:text="${#dates.format(message.createTime, 'yyyy-MM-dd HH:mm')}">2024-01-01 12:00</span>
+                        <span th:text="${message.createTime != null ? message.createTime.toString().replace('T', ' ').substring(0, 16) : ''}">2024-01-01 12:00</span>
                     </div>
                     <div class="message-content" th:text="${message.content}">留言内容</div>
                     

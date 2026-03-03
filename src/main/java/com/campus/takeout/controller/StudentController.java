@@ -56,14 +56,18 @@ public class StudentController {
         if (user == null || !"student".equals(user.getRole())) {
             return "redirect:/login";
         }
-        
+
         Shop shop = shopMapper.selectById(id);
         List<Dish> dishes = dishMapper.selectActiveByShopId(id);
-        
+        List<Message> messages = messageMapper.selectByShopId(id);
+        List<Comment> comments = commentMapper.selectByTarget(id, 1); // 1 = 店铺评价
+
         model.addAttribute("shop", shop);
         model.addAttribute("dishes", dishes);
+        model.addAttribute("messages", messages);
+        model.addAttribute("comments", comments);
         model.addAttribute("user", user);
-        
+
         return "student/shop-detail";
     }
     
@@ -73,14 +77,48 @@ public class StudentController {
         if (user == null || !"student".equals(user.getRole())) {
             return "redirect:/login";
         }
-        
+
         List<Order> orders = orderMapper.selectByUserId(user.getId());
         model.addAttribute("orders", orders);
         model.addAttribute("user", user);
-        
+
         return "student/order-list";
     }
-    
+
+    @GetMapping("/search")
+    public String search(@RequestParam String keyword,
+                        @RequestParam(required = false, defaultValue = "all") String type,
+                        HttpSession session, Model model) {
+        User user = (User) session.getAttribute("user");
+        if (user == null || !"student".equals(user.getRole())) {
+            return "redirect:/login";
+        }
+
+        model.addAttribute("keyword", keyword);
+        model.addAttribute("type", type);
+        model.addAttribute("user", user);
+
+        if ("shop".equals(type)) {
+            // 只搜索店铺
+            List<Shop> shops = shopMapper.searchByName(keyword);
+            model.addAttribute("shops", shops);
+            model.addAttribute("dishes", null);
+        } else if ("food".equals(type)) {
+            // 只搜索食物
+            List<Dish> dishes = dishMapper.searchByName(keyword);
+            model.addAttribute("shops", null);
+            model.addAttribute("dishes", dishes);
+        } else {
+            // 搜索全部
+            List<Shop> shops = shopMapper.searchByName(keyword);
+            List<Dish> dishes = dishMapper.searchByName(keyword);
+            model.addAttribute("shops", shops);
+            model.addAttribute("dishes", dishes);
+        }
+
+        return "student/search-result";
+    }
+
     @PostMapping("/order/create")
     @ResponseBody
     public String createOrder(@RequestParam Long shopId,
@@ -221,21 +259,22 @@ public class StudentController {
     
     @PostMapping("/message/create")
     @ResponseBody
-    public String createMessage(@RequestParam String title,
+    public String createMessage(@RequestParam Long shopId,
                                @RequestParam String content,
                                HttpSession session) {
         User user = (User) session.getAttribute("user");
         if (user == null || !"student".equals(user.getRole())) {
             return "error";
         }
-        
+
         Message message = new Message();
         message.setUserId(user.getId());
-        message.setTitle(title);
+        message.setShopId(shopId);
+        message.setTitle("店铺留言");
         message.setContent(content);
-        
+
         messageMapper.insert(message);
-        
+
         return "success";
     }
 }

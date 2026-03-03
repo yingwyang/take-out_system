@@ -124,6 +124,81 @@
             cursor: pointer;
             border-radius: 4px;
         }
+        .message-section {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-top: 30px;
+        }
+        .message-section h3 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+        .message-form {
+            margin-bottom: 30px;
+        }
+        .message-form textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            resize: vertical;
+            min-height: 100px;
+            font-family: inherit;
+            font-size: 14px;
+        }
+        .message-form button {
+            margin-top: 10px;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .message-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .message-item {
+            border: 1px solid #eee;
+            border-radius: 8px;
+            padding: 20px;
+            background: #fafafa;
+        }
+        .message-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            color: #666;
+            font-size: 14px;
+        }
+        .message-content {
+            color: #333;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        .message-reply {
+            background: #e8f4f8;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+        .message-reply-label {
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+        .empty-message {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+        }
     </style>
 </head>
 <body>
@@ -158,6 +233,65 @@
                         <button class="btn add-to-cart">加入购物车</button>
                     </div>
                 </div>
+            </div>
+        </div>
+
+        <!-- 评价区域 -->
+        <div class="comment-section" style="background: white; padding: 25px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); margin-bottom: 30px;">
+            <h3 style="margin-bottom: 20px; color: #333;">⭐ 店铺评价</h3>
+            
+            <div class="comment-list" th:if="${not #lists.isEmpty(comments)}">
+                <div class="comment-item" th:each="comment : ${comments}" style="padding: 15px 0; border-bottom: 1px solid #eee;">
+                    <div class="comment-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                        <span style="font-weight: bold; color: #333;">
+                            <span th:if="${comment.isAnonymous == 1}">匿名用户</span>
+                            <span th:if="${comment.isAnonymous != 1}" th:text="${comment.user != null ? comment.user.realName : '用户'}">用户名</span>
+                        </span>
+                        <span style="color: #f39c12;">
+                            <span th:each="i : ${#numbers.sequence(1, comment.rating)}">⭐</span>
+                        </span>
+                    </div>
+                    <div class="comment-content" th:text="${comment.content}" style="color: #666; margin-bottom: 10px;">评价内容</div>
+                    <div class="comment-time" th:text="${comment.createTime != null ? comment.createTime.toString().replace('T', ' ').substring(0, 16) : ''}" style="color: #999; font-size: 12px;">2024-01-01 12:00</div>
+                    <div class="comment-reply" th:if="${comment.reply != null}" style="margin-top: 10px; padding: 10px; background: #f8f9fa; border-radius: 5px;">
+                        <div style="color: #667eea; font-weight: bold; margin-bottom: 5px;">📝 商家回复：</div>
+                        <div th:text="${comment.reply}" style="color: #666;">回复内容</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="empty-comment" th:if="${#lists.isEmpty(comments)}" style="text-align: center; padding: 40px; color: #999;">
+                <p>暂无评价</p>
+            </div>
+        </div>
+
+        <!-- 留言区域 -->
+        <div class="message-section">
+            <h3>💬 店铺留言</h3>
+
+            <!-- 留言表单 -->
+            <div class="message-form">
+                <textarea id="messageContent" placeholder="写下您的留言..."></textarea>
+                <button onclick="submitMessage()">提交留言</button>
+            </div>
+
+            <!-- 留言列表 -->
+            <div class="message-list" th:if="${not #lists.isEmpty(messages)}">
+                <div class="message-item" th:each="message : ${messages}">
+                    <div class="message-header">
+                        <span><strong th:text="${message.user != null ? message.user.realName : '匿名用户'}">用户名</strong></span>
+                        <span th:text="${message.createTime != null ? message.createTime.toString().replace('T', ' ').substring(0, 16) : ''}">2024-01-01 12:00</span>
+                    </div>
+                    <div class="message-content" th:text="${message.content}">留言内容</div>
+                    <div class="message-reply" th:if="${message.reply != null}">
+                        <div class="message-reply-label">📝 商家回复：</div>
+                        <div th:text="${message.reply}">回复内容</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="empty-message" th:if="${#lists.isEmpty(messages)}">
+                <p>暂无留言，来说两句吧~</p>
             </div>
         </div>
     </div>
@@ -240,10 +374,10 @@
                 alert('购物车为空！');
                 return;
             }
-            
+
             const dishIds = cart.map(item => item.dishId);
             const quantities = cart.map(item => item.quantity);
-            
+
             const formData = new FormData();
             formData.append('shopId', shopId);
             formData.append('address', '校园内');
@@ -252,7 +386,7 @@
             formData.append('remark', '');
             dishIds.forEach(id => formData.append('dishIds', id));
             quantities.forEach(qty => formData.append('quantities', qty));
-            
+
             fetch('/student/order/create', {
                 method: 'POST',
                 body: formData
@@ -263,6 +397,31 @@
                     window.location.href = '/student/orders';
                 } else {
                     alert('订单提交失败！');
+                }
+            });
+        }
+
+        function submitMessage() {
+            const content = document.getElementById('messageContent').value;
+            if (!content.trim()) {
+                alert('请输入留言内容');
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('shopId', shopId);
+            formData.append('content', content);
+
+            fetch('/student/message/create', {
+                method: 'POST',
+                body: formData
+            }).then(response => response.text())
+            .then(result => {
+                if (result === 'success') {
+                    alert('留言提交成功！');
+                    location.reload();
+                } else {
+                    alert('留言提交失败！');
                 }
             });
         }

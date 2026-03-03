@@ -32,7 +32,7 @@ public interface CommentMapper {
     })
     List<Comment> selectByOrderId(Long orderId);
     
-    @Select("SELECT * FROM comment WHERE target_id = #{targetId} AND target_type = #{targetType}")
+    @Select("SELECT * FROM comment WHERE target_id = #{targetId} AND target_type = #{targetType} ORDER BY create_time DESC")
     @Results({
         @Result(property = "orderId", column = "order_id"),
         @Result(property = "userId", column = "user_id"),
@@ -40,7 +40,8 @@ public interface CommentMapper {
         @Result(property = "targetType", column = "target_type"),
         @Result(property = "isAnonymous", column = "is_anonymous"),
         @Result(property = "replyTime", column = "reply_time"),
-        @Result(property = "createTime", column = "create_time")
+        @Result(property = "createTime", column = "create_time"),
+        @Result(property = "user", column = "user_id", one = @One(select = "com.campus.takeout.mapper.UserMapper.selectById"))
     })
     List<Comment> selectByTarget(@Param("targetId") Long targetId, @Param("targetType") Integer targetType);
     

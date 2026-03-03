@@ -204,6 +204,7 @@
                         <td>
                             <button th:if="${u.status == 0}" class="btn btn-success" th:onclick="'approveUser(' + ${u.id} + ')'">通过</button>
                             <button th:if="${u.status == 0}" class="btn btn-danger" th:onclick="'rejectUser(' + ${u.id} + ')'">拒绝</button>
+                            <button th:if="${u.id != user.id}" class="btn btn-danger" th:onclick="'deleteUser(' + ${u.id} + ')'" style="background: #dc3545;">删除</button>
                         </td>
                     </tr>
                 </tbody>
@@ -239,6 +240,22 @@
                         location.reload();
                     } else {
                         alert('操作失败！');
+                    }
+                });
+            }
+        }
+
+        function deleteUser(id) {
+            if (confirm('确定删除该用户吗？此操作不可恢复！')) {
+                fetch('/admin/user/delete/' + id, {
+                    method: 'POST'
+                }).then(response => response.text())
+                .then(result => {
+                    if (result === 'success') {
+                        alert('删除成功！');
+                        location.reload();
+                    } else {
+                        alert(result || '删除失败！');
                     }
                 });
             }

@@ -75,4 +75,21 @@ public interface DishMapper {
     
     @Delete("DELETE FROM dish WHERE id = #{id}")
     int deleteById(Long id);
+    
+    @Update("UPDATE dish SET stock = stock - #{quantity}, sales_count = sales_count + #{quantity} WHERE id = #{dishId} AND stock >= #{quantity}")
+    int decreaseStock(@Param("dishId") Long dishId, @Param("quantity") Integer quantity);
+    
+    @Select("SELECT d.*, s.shop_name as shop_name FROM dish d LEFT JOIN shop s ON d.shop_id = s.id " +
+            "WHERE d.status = 1 AND (d.dish_name LIKE CONCAT('%', #{keyword}, '%') OR d.dish_desc LIKE CONCAT('%', #{keyword}, '%'))")
+    @Results({
+        @Result(property = "shopId", column = "shop_id"),
+        @Result(property = "dishName", column = "dish_name"),
+        @Result(property = "dishDesc", column = "dish_desc"),
+        @Result(property = "originalPrice", column = "original_price"),
+        @Result(property = "dishImage", column = "dish_image"),
+        @Result(property = "salesCount", column = "sales_count"),
+        @Result(property = "createTime", column = "create_time"),
+        @Result(property = "updateTime", column = "update_time")
+    })
+    List<Dish> searchByName(String keyword);
 }

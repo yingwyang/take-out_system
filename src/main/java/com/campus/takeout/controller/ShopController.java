@@ -17,18 +17,21 @@ public class ShopController {
 
     @Autowired
     private ShopMapper shopMapper;
-    
+
     @Autowired
     private DishMapper dishMapper;
-    
+
     @Autowired
     private OrderMapper orderMapper;
-    
+
     @Autowired
     private OrderItemMapper orderItemMapper;
-    
+
     @Autowired
     private CommentMapper commentMapper;
+
+    @Autowired
+    private MessageMapper messageMapper;
 
     @GetMapping("")
     public String shopIndex(HttpSession session, Model model) {
@@ -58,6 +61,22 @@ public class ShopController {
         model.addAttribute("user", user);
         
         return "shop/index";
+    }
+    
+    @GetMapping("/orders")
+    public String orderManagement(HttpSession session, Model model) {
+        User user = (User) session.getAttribute("user");
+        if (user == null || !"shop".equals(user.getRole())) {
+            return "redirect:/login";
+        }
+        
+        Shop shop = shopMapper.selectByUserId(user.getId());
+        List<Order> orders = orderMapper.selectByShopId(shop.getId());
+        
+        model.addAttribute("orders", orders);
+        model.addAttribute("user", user);
+        
+        return "shop/orders";
     }
     
     @GetMapping("/dishes")
@@ -193,6 +212,15 @@ public class ShopController {
             return "error";
         }
         
+        // 获取订单项并减少库存
+        List<OrderItem> orderItems = orderItemMapper.selectByOrderId(id);
+        for (OrderItem item : orderItems) {
+            int result = dishMapper.decreaseStock(item.getDishId(), item.getQuantity());
+            if (result == 0) {
+                return "库存不足";
+            }
+        }
+        
         // 更新订单状态为"商家已接单"
         if (orderMapper.updateStatus(id, 2) > 0) {
             return "success";
@@ -222,6 +250,105 @@ public class ShopController {
         }
         
         if (commentMapper.updateReply(id, reply) > 0) {
+            return "success";
+        }
+        return "error";
+    }
+    
+    @PostMapping("/update")
+    @ResponseBody
+    public String updateShop(@RequestParam String shopName,
+                            @RequestParam String shopDesc,
+                            @RequestParam String shopAddress,
+                            @RequestParam String shopPhone,
+                            @RequestParam String businessHours,
+                            @RequestParam String category,
+                            HttpSession session) {
+        User user = (User) session.getAttribute("user");
+        if (user == null || !"shop".equals(user.getRole())) {
+            return "error";
+        }
+        
+        Shop shop = shopMapper.selectByUserId(user.getId());
+        if (shop == null) {
+            return "error";
+        }
+        
+        shop.setShopName(shopName);
+        shop.setShopDesc(shopDesc);
+        shop.setShopAddress(shopAddress);
+        shop.setShopPhone(shopPhone);
+        shop.setBusinessHours(businessHours);
+        shop.setCategory(category);
+        
+        if (shopMapper.update(shop) > 0) {
+            return "success";
+        }
+        return "error";
+    }
+
+    @GetMapping("/messages")
+    public String messageManagement(HttpSession session, Model model) {
+        User user = (User) session.getAttribute("user");
+        if (user == null || !"shop".equals(user.getRole())) {
+            return "redirect:/login";
+        }
+
+        Shop shop = shopMapper.selectByUserId(user.getId());
+        if (shop == null) {
+            return "redirect:/shop";
+        }
+
+        List<Message> messages = messageMapper.selectByShopId(shop.getId());
+        model.addAttribute("messages", messages);
+        model.addAttribute("shop", shop);
+        model.addAttribute("user", user);
+
+        return "shop/messages";
+    }
+    
+    @GetMapping("/comments")
+    public String commentManagement(HttpSession session, Model model) {
+        User user = (User) session.getAttribute("user");
+        if (user == null || !"shop".equals(user.getRole())) {
+            return "redirect:/login";
+        }
+
+        Shop shop = shopMapper.selectByUserId(user.getId());
+        if (shop == null) {
+            return "redirect:/shop";
+        }
+
+        List<Comment> comments = commentMapper.selectByTarget(shop.getId(), 1);
+        model.addAttribute("comments", comments);
+        model.addAttribute("shop", shop);
+        model.addAttribute("user", user);
+
+        return "shop/comments";
+    }
+
+    @PostMapping("/message/reply/{id}")
+    @ResponseBody
+    public String replyMessage(@PathVariable Long id,
+                              @RequestParam String reply,
+                              HttpSession session) {
+        User user = (User) session.getAttribute("user");
+        if (user == null || !"shop".equals(user.getRole())) {
+            return "error";
+        }
+
+        Shop shop = shopMapper.selectByUserId(user.getId());
+        if (shop == null) {
+            return "error";
+        }
+
+        // 验证该留言是否属于当前店铺
+        Message message = messageMapper.selectById(id);
+        if (message == null || !message.getShopId().equals(shop.getId())) {
+            return "error";
+        }
+
+        if (messageMapper.updateReply(id, reply) > 0) {
             return "success";
         }
         return "error";

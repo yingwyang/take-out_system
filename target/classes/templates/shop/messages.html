@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>留言管理 - 商家后台</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background: #f5f5f5;
+        }
+        .navbar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .nav-brand {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        .nav-menu {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+        .nav-menu a:hover {
+            opacity: 0.8;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        .page-header {
+            margin-bottom: 30px;
+        }
+        .page-header h2 {
+            color: #333;
+            font-size: 28px;
+        }
+        .message-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .message-card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .message-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+        }
+        .user-name {
+            font-weight: bold;
+            color: #333;
+        }
+        .message-time {
+            color: #999;
+            font-size: 14px;
+        }
+        .message-content {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 8px;
+        }
+        .message-reply {
+            background: #e8f4f8;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+        .reply-label {
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        .reply-content {
+            color: #333;
+        }
+        .reply-form {
+            margin-top: 15px;
+            display: none;
+        }
+        .reply-form textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            resize: vertical;
+            min-height: 80px;
+            font-family: inherit;
+        }
+        .reply-form button {
+            margin-top: 10px;
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .btn-sm {
+            padding: 5px 12px;
+            font-size: 12px;
+        }
+        .badge {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+        .badge-warning {
+            background: #ffc107;
+            color: #333;
+        }
+        .badge-success {
+            background: #28a745;
+            color: white;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+        .empty-state-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">🏪 商家后台</div>
+            <div class="nav-menu">
+                <a href="/shop">店铺信息</a>
+                <a href="/shop/dishes">菜品管理</a>
+                <a href="/shop/orders">订单管理</a>
+                <a href="/shop/messages" style="font-weight: bold;">留言管理</a>
+                <a href="/logout">退出</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <h2>💬 留言管理</h2>
+        </div>
+
+        <div class="message-list" th:if="${not #lists.isEmpty(messages)}">
+            <div class="message-card" th:each="message : ${messages}">
+                <div class="message-header">
+                    <div class="user-info">
+                        <div class="user-avatar">👤</div>
+                        <div>
+                            <div class="user-name" th:text="${message.user != null ? message.user.realName : '匿名用户'}">用户名</div>
+                            <span class="badge badge-warning" th:if="${message.reply == null}">待回复</span>
+                            <span class="badge badge-success" th:if="${message.reply != null}">已回复</span>
+                        </div>
+                    </div>
+                    <div class="message-time" th:text="${message.createTime != null ? message.createTime.toString().replace('T', ' ').substring(0, 16) : ''}">2024-01-01 12:00</div>
+                </div>
+
+                <div class="message-content" th:text="${message.content}">留言内容</div>
+
+                <div class="message-reply" th:if="${message.reply != null}">
+                    <div class="reply-label">📝 我的回复：</div>
+                    <div class="reply-content" th:text="${message.reply}">回复内容</div>
+                </div>
+
+                <div th:if="${message.reply == null}">
+                    <button class="btn btn-primary btn-sm" th:onclick="'showReplyForm(' + ${message.id} + ')'">回复</button>
+                    <div class="reply-form" th:id="'replyForm' + ${message.id}">
+                        <textarea th:id="'replyContent' + ${message.id}" placeholder="请输入回复内容..."></textarea>
+                        <button class="btn btn-primary" th:onclick="'submitReply(' + ${message.id} + ')'">提交回复</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="empty-state" th:if="${#lists.isEmpty(messages)}">
+            <div class="empty-state-icon">💬</div>
+            <h3>暂无留言</h3>
+            <p>还没有顾客给您留言</p>
+        </div>
+    </div>
+
+    <script>
+        function showReplyForm(id) {
+            document.getElementById('replyForm' + id).style.display = 'block';
+        }
+
+        function submitReply(id) {
+            const reply = document.getElementById('replyContent' + id).value;
+            if (!reply.trim()) {
+                alert('请输入回复内容');
+                return;
+            }
+
+            fetch('/shop/message/reply/' + id, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: 'reply=' + encodeURIComponent(reply)
+            })
+            .then(response => response.text())
+            .then(result => {
+                if (result === 'success') {
+                    alert('回复成功');
+                    location.reload();
+                } else {
+                    alert('回复失败');
+                }
+            });
+        }
+    </script>
+</body>
+</html>

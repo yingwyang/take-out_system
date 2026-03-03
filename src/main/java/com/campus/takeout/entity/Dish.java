@@ -22,4 +22,7 @@ public class Dish {
     
     // 关联商家
     private Shop shop;
+    
+    // 商家名称（用于搜索展示）
+    private String shopName;
 }

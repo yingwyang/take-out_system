@@ -72,4 +72,17 @@ public interface ShopMapper {
     
     @Delete("DELETE FROM shop WHERE id = #{id}")
     int deleteById(Long id);
+    
+    @Select("SELECT * FROM shop WHERE shop_name LIKE CONCAT('%', #{keyword}, '%') OR shop_desc LIKE CONCAT('%', #{keyword}, '%')")
+    @Results({
+        @Result(property = "userId", column = "user_id"),
+        @Result(property = "shopName", column = "shop_name"),
+        @Result(property = "shopDesc", column = "shop_desc"),
+        @Result(property = "shopAddress", column = "shop_address"),
+        @Result(property = "shopPhone", column = "shop_phone"),
+        @Result(property = "shopImage", column = "shop_image"),
+        @Result(property = "businessHours", column = "business_hours"),
+        @Result(property = "salesCount", column = "sales_count")
+    })
+    List<Shop> searchByName(String keyword);
 }

@@ -171,4 +171,23 @@ public class AdminController {
         }
         return "error";
     }
+    
+    @PostMapping("/user/delete/{id}")
+    @ResponseBody
+    public String deleteUser(@PathVariable Long id, HttpSession session) {
+        User user = (User) session.getAttribute("user");
+        if (user == null || !"admin".equals(user.getRole())) {
+            return "error";
+        }
+        
+        // 不能删除自己
+        if (user.getId().equals(id)) {
+            return "不能删除当前登录账号";
+        }
+        
+        if (userMapper.deleteById(id) > 0) {
+            return "success";
+        }
+        return "error";
+    }
 }

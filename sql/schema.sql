@@ -164,14 +164,16 @@ CREATE TABLE IF NOT EXISTS `comment` (
 CREATE TABLE IF NOT EXISTS `message` (
     `id` BIGINT NOT NULL AUTO_INCREMENT COMMENT '留言ID',
     `user_id` BIGINT NOT NULL COMMENT '留言用户ID',
+    `shop_id` BIGINT DEFAULT NULL COMMENT '关联店铺ID',
     `title` VARCHAR(200) NOT NULL COMMENT '留言标题',
     `content` TEXT NOT NULL COMMENT '留言内容',
-    `reply` TEXT DEFAULT NULL COMMENT '管理员回复',
+    `reply` TEXT DEFAULT NULL COMMENT '回复内容',
     `reply_time` DATETIME DEFAULT NULL COMMENT '回复时间',
     `status` TINYINT DEFAULT 0 COMMENT '状态：0-未回复, 1-已回复',
     `create_time` DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
     PRIMARY KEY (`id`),
-    FOREIGN KEY (`user_id`) REFERENCES `user`(`id`)
+    FOREIGN KEY (`user_id`) REFERENCES `user`(`id`),
+    FOREIGN KEY (`shop_id`) REFERENCES `shop`(`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='留言表';
 
 -- 插入默认管理员账号（密码：admin123，实际使用需要加密）
