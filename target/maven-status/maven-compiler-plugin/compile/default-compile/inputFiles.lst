@@ -16,10 +16,12 @@ D:\ai\Documents\take-out_system\src\main\java\com\campus\takeout\controller\Auth
 D:\ai\Documents\take-out_system\src\main\java\com\campus\takeout\controller\HomeController.java
 D:\ai\Documents\take-out_system\src\main\java\com\campus\takeout\entity\Message.java
 D:\ai\Documents\take-out_system\src\main\java\com\campus\takeout\TakeoutApplication.java
+D:\ai\Documents\take-out_system\src\main\java\com\campus\takeout\interceptor\RememberMeInterceptor.java
 D:\ai\Documents\take-out_system\src\main\java\com\campus\takeout\mapper\DishMapper.java
 D:\ai\Documents\take-out_system\src\main\java\com\campus\takeout\mapper\CommentMapper.java
 D:\ai\Documents\take-out_system\src\main\java\com\campus\takeout\controller\StudentController.java
 D:\ai\Documents\take-out_system\src\main\java\com\campus\takeout\mapper\MessageMapper.java
+D:\ai\Documents\take-out_system\src\main\java\com\campus\takeout\config\WebConfig.java
 D:\ai\Documents\take-out_system\src\main\java\com\campus\takeout\entity\User.java
 D:\ai\Documents\take-out_system\src\main\java\com\campus\takeout\entity\Dish.java
 D:\ai\Documents\take-out_system\src\main\java\com\campus\takeout\service\impl\UserServiceImpl.java

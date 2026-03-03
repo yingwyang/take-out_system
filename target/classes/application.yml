@@ -1,5 +1,10 @@
 server:
   port: 8080
+  servlet:
+    session:
+      cookie:
+        max-age: -1  # 浏览器关闭时Session失效
+        http-only: true
 
 spring:
   datasource:
