@@ -253,10 +253,6 @@
                     <span th:text="${user.phone}">电话</span>
                 </div>
                 <div class="info-item">
-                    <label>工作状态</label>
-                    <span th:class="'status-badge ' + (${delivery.status == 1} ? 'status-working' : 'status-resting')" th:text="${delivery.status == 1} ? '工作中' : '休息中'">工作中</span>
-                </div>
-                <div class="info-item">
                     <label>配送评分</label>
                     <span th:text="${delivery.rating != null ? delivery.rating : '5.0'} + ' 分'">5.0 分</span>
                 </div>

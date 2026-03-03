@@ -6,12 +6,17 @@
     <title>商家详情 - 校园外卖系统</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Microsoft YaHei', Arial, sans-serif; background: #f5f5f5; }
+        body { 
+            font-family: 'Microsoft YaHei', Arial, sans-serif; 
+            background: #f5f7fa;
+            min-height: 100vh;
+            color: #333;
+        }
         .navbar {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 15px 0;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            background: #4a90e2;
+            color: #fff;
+            padding: 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
         }
         .nav-container {
             max-width: 1200px;
@@ -20,96 +25,184 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            height: 70px;
         }
-        .nav-brand { font-size: 24px; font-weight: bold; }
-        .nav-menu { display: flex; gap: 30px; align-items: center; }
-        .nav-menu a { color: white; text-decoration: none; }
+        .nav-brand {
+            font-size: 24px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .nav-brand::before {
+            content: '🎓';
+            font-size: 28px;
+        }
+        .nav-menu {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        .nav-menu a {
+            color: rgba(255,255,255,0.9);
+            text-decoration: none;
+            transition: all 0.3s;
+            padding: 10px 20px;
+            border: 2px solid transparent;
+            font-weight: 500;
+        }
+        .nav-menu a:hover, .nav-menu a.active {
+            color: #fff;
+            border-color: rgba(255,255,255,0.5);
+            background: rgba(255,255,255,0.1);
+        }
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-left: 20px;
+            padding-left: 20px;
+            border-left: 2px solid rgba(255,255,255,0.3);
+        }
+        .user-info span {
+            color: #fff;
+            font-weight: 600;
+        }
         .container {
             max-width: 1200px;
-            margin: 30px auto;
+            margin: 40px auto;
             padding: 0 20px;
         }
         .shop-header {
-            background: white;
+            background: #fff;
             padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border: 2px solid #e0e0e0;
             margin-bottom: 30px;
         }
-        .shop-header h2 { color: #333; font-size: 28px; margin-bottom: 10px; }
-        .shop-meta { color: #666; margin-bottom: 15px; }
+        .shop-header h2 { 
+            color: #333; 
+            font-size: 28px; 
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        .shop-meta { 
+            color: #666; 
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
         .dish-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 20px;
+            gap: 25px;
+            margin-bottom: 30px;
         }
         .dish-card {
-            background: white;
-            border-radius: 10px;
+            background: #fff;
+            border: 2px solid #e0e0e0;
             overflow: hidden;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+        .dish-card:hover {
+            border-color: #4a90e2;
+            box-shadow: 0 4px 12px rgba(74, 144, 226, 0.15);
         }
         .dish-image {
             width: 100%;
             height: 200px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: #f8f9fa;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: white;
-            font-size: 48px;
+            color: #4a90e2;
+            font-size: 70px;
+            border-bottom: 2px solid #e0e0e0;
         }
         .dish-info { padding: 20px; }
-        .dish-name { font-size: 18px; font-weight: bold; color: #333; margin-bottom: 8px; }
-        .dish-desc { color: #666; font-size: 14px; margin-bottom: 15px; }
-        .dish-price { display: flex; justify-content: space-between; align-items: center; }
-        .price { font-size: 20px; color: #f44336; font-weight: bold; }
+        .dish-name { 
+            font-size: 18px; 
+            font-weight: 600; 
+            color: #333; 
+            margin-bottom: 8px; 
+        }
+        .dish-desc { 
+            color: #666; 
+            font-size: 14px; 
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        .dish-price { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+        }
+        .price { 
+            font-size: 20px; 
+            color: #e74c3c; 
+            font-weight: 600;
+        }
         .btn {
-            padding: 8px 16px;
-            border: none;
-            border-radius: 6px;
+            padding: 10px 20px;
+            border: 2px solid #4a90e2;
+            background: #fff;
+            color: #4a90e2;
             cursor: pointer;
             font-size: 14px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        .btn:hover {
+            background: #4a90e2;
+            color: #fff;
+        }
+        .btn-submit {
+            width: 100%;
+            margin-top: 15px;
+            padding: 12px;
+            background: #4a90e2;
             color: white;
+            border: 2px solid #4a90e2;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        .btn-submit:hover {
+            background: #357abd;
+            border-color: #357abd;
+            box-shadow: 0 4px 12px rgba(74, 144, 226, 0.3);
         }
         .cart-summary {
             position: fixed;
             bottom: 30px;
             right: 30px;
             background: white;
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
-            min-width: 300px;
+            padding: 25px;
+            border: 2px solid #e0e0e0;
+            min-width: 350px;
             display: none;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
         }
-        .cart-summary h3 { margin-bottom: 15px; color: #333; }
+        .cart-summary h3 { 
+            margin-bottom: 15px; 
+            color: #333;
+            font-weight: 600;
+        }
         .cart-item {
             display: flex;
             justify-content: space-between;
             margin-bottom: 10px;
             color: #666;
+            align-items: center;
         }
         .cart-total {
-            border-top: 1px solid #eee;
+            border-top: 1px solid #e0e0e0;
             padding-top: 15px;
             margin-top: 15px;
             display: flex;
             justify-content: space-between;
-            font-weight: bold;
+            font-weight: 600;
             color: #333;
-        }
-        .btn-submit {
-            width: 100%;
-            margin-top: 15px;
-            padding: 12px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 16px;
+            font-size: 18px;
         }
         .quantity-control {
             display: flex;
@@ -117,24 +210,41 @@
             gap: 10px;
         }
         .quantity-btn {
-            width: 24px;
-            height: 24px;
-            border: none;
-            background: #f0f0f0;
+            width: 28px;
+            height: 28px;
+            border: 2px solid #e0e0e0;
+            background: #fff;
             cursor: pointer;
-            border-radius: 4px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        .quantity-btn:hover {
+            border-color: #4a90e2;
+            color: #4a90e2;
+        }
+        .comment-section {
+            background: white;
+            padding: 30px;
+            border: 2px solid #e0e0e0;
+            margin-bottom: 30px;
+        }
+        .comment-section h3 {
+            color: #333;
+            margin-bottom: 20px;
+            font-weight: 600;
+            font-size: 20px;
         }
         .message-section {
             background: white;
             padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            margin-top: 30px;
+            border: 2px solid #e0e0e0;
+            margin-bottom: 30px;
         }
         .message-section h3 {
             color: #333;
             margin-bottom: 20px;
             font-size: 20px;
+            font-weight: 600;
         }
         .message-form {
             margin-bottom: 30px;
@@ -142,22 +252,31 @@
         .message-form textarea {
             width: 100%;
             padding: 15px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
+            border: 2px solid #e0e0e0;
             resize: vertical;
             min-height: 100px;
             font-family: inherit;
             font-size: 14px;
+            outline: none;
+        }
+        .message-form textarea:focus {
+            border-color: #4a90e2;
         }
         .message-form button {
             margin-top: 10px;
             padding: 12px 30px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: #4a90e2;
             color: white;
-            border: none;
-            border-radius: 6px;
+            border: 2px solid #4a90e2;
             cursor: pointer;
             font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        .message-form button:hover {
+            background: #357abd;
+            border-color: #357abd;
+            box-shadow: 0 4px 12px rgba(74, 144, 226, 0.3);
         }
         .message-list {
             display: flex;
@@ -165,8 +284,7 @@
             gap: 15px;
         }
         .message-item {
-            border: 1px solid #eee;
-            border-radius: 8px;
+            border: 1px solid #e0e0e0;
             padding: 20px;
             background: #fafafa;
         }
@@ -185,16 +303,72 @@
         .message-reply {
             background: #e8f4f8;
             padding: 15px;
-            border-radius: 5px;
             margin-top: 10px;
         }
         .message-reply-label {
-            color: #667eea;
-            font-weight: bold;
+            color: #4a90e2;
+            font-weight: 600;
             margin-bottom: 5px;
             font-size: 14px;
         }
         .empty-message {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+        }
+        .address-section h4 {
+            color: #333;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        .form-group {
+            margin-bottom: 12px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #666;
+            font-size: 14px;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            font-size: 14px;
+            outline: none;
+            transition: all 0.3s;
+        }
+        .form-group input:focus {
+            border-color: #4a90e2;
+        }
+        .comment-item {
+            padding: 15px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .comment-item:last-child {
+            border-bottom: none;
+        }
+        .comment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .comment-content {
+            color: #666;
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+        .comment-time {
+            color: #999;
+            font-size: 12px;
+        }
+        .comment-reply {
+            margin-top: 10px;
+            padding: 10px;
+            background: #f8f9fa;
+        }
+        .empty-comment {
             text-align: center;
             padding: 40px;
             color: #999;
@@ -208,8 +382,10 @@
             <div class="nav-menu">
                 <a href="/student">首页</a>
                 <a href="/student/orders">我的订单</a>
-                <span th:text="${user != null ? user.realName : '用户'}">用户名</span>
-                <a href="/logout">退出</a>
+                <div class="user-info">
+                    <span th:text="${user != null ? user.realName : '用户'}">用户名</span>
+                    <a href="/logout">退出</a>
+                </div>
             </div>
         </div>
     </nav>
@@ -237,30 +413,30 @@
         </div>
 
         <!-- 评价区域 -->
-        <div class="comment-section" style="background: white; padding: 25px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); margin-bottom: 30px;">
-            <h3 style="margin-bottom: 20px; color: #333;">⭐ 店铺评价</h3>
+        <div class="comment-section">
+            <h3>⭐ 店铺评价</h3>
             
             <div class="comment-list" th:if="${not #lists.isEmpty(comments)}">
-                <div class="comment-item" th:each="comment : ${comments}" style="padding: 15px 0; border-bottom: 1px solid #eee;">
-                    <div class="comment-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-                        <span style="font-weight: bold; color: #333;">
+                <div class="comment-item" th:each="comment : ${comments}">
+                    <div class="comment-header">
+                        <span style="font-weight: 600; color: #333;">
                             <span th:if="${comment.isAnonymous == 1}">匿名用户</span>
                             <span th:if="${comment.isAnonymous != 1}" th:text="${comment.user != null ? comment.user.realName : '用户'}">用户名</span>
                         </span>
-                        <span style="color: #f39c12;">
+                        <span style="color: #ff9800;">
                             <span th:each="i : ${#numbers.sequence(1, comment.rating)}">⭐</span>
                         </span>
                     </div>
-                    <div class="comment-content" th:text="${comment.content}" style="color: #666; margin-bottom: 10px;">评价内容</div>
-                    <div class="comment-time" th:text="${comment.createTime != null ? comment.createTime.toString().replace('T', ' ').substring(0, 16) : ''}" style="color: #999; font-size: 12px;">2024-01-01 12:00</div>
-                    <div class="comment-reply" th:if="${comment.reply != null}" style="margin-top: 10px; padding: 10px; background: #f8f9fa; border-radius: 5px;">
-                        <div style="color: #667eea; font-weight: bold; margin-bottom: 5px;">📝 商家回复：</div>
+                    <div class="comment-content" th:text="${comment.content}">评价内容</div>
+                    <div class="comment-time" th:text="${comment.createTime != null ? comment.createTime.toString().replace('T', ' ').substring(0, 16) : ''}">2024-01-01 12:00</div>
+                    <div class="comment-reply" th:if="${comment.reply != null}">
+                        <div style="color: #4a90e2; font-weight: 600; margin-bottom: 5px;">📝 商家回复：</div>
                         <div th:text="${comment.reply}" style="color: #666;">回复内容</div>
                     </div>
                 </div>
             </div>
             
-            <div class="empty-comment" th:if="${#lists.isEmpty(comments)}" style="text-align: center; padding: 40px; color: #999;">
+            <div class="empty-comment" th:if="${#lists.isEmpty(comments)}">
                 <p>暂无评价</p>
             </div>
         </div>
@@ -305,27 +481,23 @@
         </div>
         
         <!-- 地址填写区域 -->
-        <div class="address-section" style="margin-top: 20px; padding-top: 15px; border-top: 1px solid #eee;">
-            <h4 style="margin-bottom: 15px; color: #333;">📍 配送信息</h4>
-            <div class="form-group" style="margin-bottom: 12px;">
-                <label style="display: block; margin-bottom: 5px; color: #666; font-size: 14px;">配送地址</label>
-                <input type="text" id="addressInput" placeholder="请输入详细地址（如：1号楼301室）" 
-                       style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; font-size: 14px;">
+        <div class="address-section" style="margin-top: 20px; padding-top: 15px; border-top: 1px solid #e0e0e0;">
+            <h4>📍 配送信息</h4>
+            <div class="form-group">
+                <label>配送地址</label>
+                <input type="text" id="addressInput" placeholder="请输入详细地址（如：1号楼301室）">
             </div>
-            <div class="form-group" style="margin-bottom: 12px;">
-                <label style="display: block; margin-bottom: 5px; color: #666; font-size: 14px;">联系人姓名</label>
-                <input type="text" id="contactNameInput" placeholder="请输入联系人姓名" 
-                       style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; font-size: 14px;">
+            <div class="form-group">
+                <label>联系人姓名</label>
+                <input type="text" id="contactNameInput" placeholder="请输入联系人姓名">
             </div>
-            <div class="form-group" style="margin-bottom: 12px;">
-                <label style="display: block; margin-bottom: 5px; color: #666; font-size: 14px;">联系电话</label>
-                <input type="text" id="contactPhoneInput" placeholder="请输入联系电话" 
-                       style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; font-size: 14px;">
+            <div class="form-group">
+                <label>联系电话</label>
+                <input type="text" id="contactPhoneInput" placeholder="请输入联系电话">
             </div>
-            <div class="form-group" style="margin-bottom: 12px;">
-                <label style="display: block; margin-bottom: 5px; color: #666; font-size: 14px;">订单备注（选填）</label>
-                <input type="text" id="remarkInput" placeholder="如有特殊要求请在此填写" 
-                       style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; font-size: 14px;">
+            <div class="form-group">
+                <label>订单备注（选填）</label>
+                <input type="text" id="remarkInput" placeholder="如有特殊要求请在此填写">
             </div>
         </div>
         
