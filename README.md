@@ -1,4 +1,3 @@
-[课程设计报告书.md](https://github.com/user-attachments/files/25737149/default.md)
 # 校园外卖系统课程设计报告书
 
 ---
